@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lauf los! – Dein Einstieg in die Leichtathletik</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">🏃 Lauf los!</div>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menü öffnen">☰</button>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="#rekorde" onclick="closeMenu()">Rekorde</a></li>
+      <li><a href="#pace" onclick="closeMenu()">Pace-Rechner</a></li>
+      <li><a href="#regeln" onclick="closeMenu()">Regeln</a></li>
+      <li><a href="#quiz" onclick="closeMenu()">Quiz</a></li>
+      <li><a href="#ranking" onclick="closeMenu()">Länder-Ranking</a></li>
+      <li><a href="#kalender" onclick="closeMenu()">Wettkämpfe</a></li>
+      <li><a href="#verein" onclick="closeMenu()">Verein finden</a></li>
+      <li><a href="staffel.html">🎮 Staffel-Spiel</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <img src="header.jpg" alt="Leichtathletik" class="hero-img">
+    <div class="hero-overlay">
+      <div class="hero-funfact-icon">⚡</div>
+      <p class="hero-funfact-text" id="funfact-text"></p>
+      <small class="hero-lauflos">🏃 Lauf los!</small>
+      <div class="hero-disziplinen">
+        <span>🏃 Sprint</span>
+        <span>🏃 Langlauf</span>
+        <span>⬆️ Weitsprung</span>
+        <span>⬆️ Hochsprung</span>
+        <span>⬆️ Stabhochsprung</span>
+        <span>💪 Speerwurf</span>
+        <span>💪 Diskuswurf</span>
+        <span>💪 Hammerwurf</span>
+        <span>💪 Kugelstoßen</span>
+        <span>🚧 Hürden</span>
+        <span>🌟 Zehnkampf</span>
+        <span>🏅 Staffel</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LÄUFER -->
+  <div id="laeufer">🏃</div>
+
+
+  <hr class="divider">
+
+  <!-- WELTREKORDE -->
+  <section id="rekorde">
+    <div class="section-title">🏆 <span>Weltrekorde</span></div>
+
+    <h3 class="sub-title">🏃 Langlauf</h3>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Disziplin</th>
+          <th>Athlet / Athletin</th>
+          <th>Land</th>
+          <th>Rekord</th>
+          <th>Jahr</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1.500 m Männer</td>
+          <td><button class="info-btn" onclick="zeigeSteckbrief('hicham')">ℹ️</button> Hicham El Guerrouj</td>
+          <td>🇲🇦 Marokko</td>
+          <td class="rekord-wert">3:26,00 min</td>
+          <td>1998</td>
+        </tr>
+        <tr>
+          <td>1.500 m Frauen</td>
+          <td><button class="info-btn" onclick="zeigeSteckbrief('faith')">ℹ️</button> Faith Kipyegon</td>
+          <td>🇰🇪 Kenia</td>
+          <td class="rekord-wert">3:49,11 min</td>
+          <td>2023</td>
+        </tr>
+        <tr>
+          <td>5.000 m Männer</td>
+          <td><button class="info-btn" onclick="zeigeSteckbrief('cheptegei')">ℹ️</button> Joshua Cheptegei</td>
+          <td>🇺🇬 Uganda</td>
+          <td class="rekord-wert">12:35,36 min</td>
+          <td>2020</td>
+        </tr>
+        <tr>
+          <td>5.000 m Frauen</td>
+          <td><button class="info-btn" onclick="zeigeSteckbrief('gudaf')">ℹ️</button> Gudaf Tsegay</td>
+          <td>🇪🇹 Äthiopien</td>
+          <td class="rekord-wert">14:00,21 min</td>
+          <td>2023</td>
+        </tr>
+        <tr>
+          <td>10.000 m Männer</td>
+          <td><button class="info-btn" onclick="zeigeSteckbrief('cheptegei')">ℹ️</button> Joshua Cheptegei</td>
+          <td>🇺🇬 Uganda</td>
+          <td class="rekord-wert">26:11,00 min</td>
+          <td>2020</td>
+        </tr>
+        <tr>
+          <td>10.000 m Frauen</td>
+          <td><button class="info-btn" onclick="zeigeSteckbrief('gidey')">ℹ️</button> Letesenbet Gidey</td>
+          <td>🇪🇹 Äthiopien</td>
+          <td class="rekord-wert">29:01,03 min</td>
+          <td>2021</td>
+        </tr>
+        <tr>
+          <td>Marathon Männer</td>
+          <td><button class="info-btn" onclick="zeigeSteckbrief('kiptum')">ℹ️</button> Kelvin Kiptum</td>
+          <td>🇰🇪 Kenia</td>
+          <td class="rekord-wert">2:00:35 Std</td>
+          <td>2023</td>
+        </tr>
+        <tr>
+          <td>Marathon Frauen</td>
+          <td><button class="info-btn" onclick="zeigeSteckbrief('ruth')">ℹ️</button> Ruth Chepngetich</td>
+          <td>🇰🇪 Kenia</td>
+          <td class="rekord-wert">2:09:56 Std</td>
+          <td>2024</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="funfact">
+      ⚡ <strong>Fun Fact:</strong> Der Marathon-Weltrekord entspricht einem Tempo von 2:51 min pro Kilometer – über 42 km lang! Kenia und Äthiopien dominieren den Langlauf, weil beide Länder auf über 2.000 m Höhe liegen – das trainiert die Lungen!
+    </div>
+
+    <h3 class="sub-title">🥍 Speerwurf</h3>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Disziplin</th>
+          <th>Athlet / Athletin</th>
+          <th>Land</th>
+          <th>Weite</th>
+          <th>Jahr</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Speerwurf Männer</td>
+          <td><button class="info-btn" onclick="zeigeSteckbrief('zelezny')">ℹ️</button> Jan Železný</td>
+          <td>🇨🇿 Tschechien</td>
+          <td class="rekord-wert">98,48 m</td>
+          <td>1996</td>
+        </tr>
+        <tr>
+          <td>Speerwurf Frauen</td>
+          <td><button class="info-btn" onclick="zeigeSteckbrief('spotakova')">ℹ️</button> Barbora Špotáková</td>
+          <td>🇨🇿 Tschechien</td>
+          <td class="rekord-wert">72,28 m</td>
+          <td>2008</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="funfact">
+      ⚡ <strong>Fun Fact:</strong> Jan Železný warf den Speer fast 100 Meter weit – das ist länger als ein Fußballfeld! Der Speer muss mit der Spitze zuerst im Boden landen, sonst zählt der Wurf nicht.
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- LÄNDER-RANKING -->
+  <section id="ranking">
+    <div class="section-title">🌍 <span>Länder-Ranking</span></div>
+    <p style="color:#aaa; margin-bottom:25px;">Welche Länder dominieren die Leichtathletik? Gezählt nach aktuellen Weltrekorden.</p>
+    <div class="ranking-liste">
+      <div class="ranking-zeile">
+        <div class="ranking-platz gold">1</div>
+        <div class="ranking-flagge">🇰🇪</div>
+        <div class="ranking-land">Kenia</div>
+        <div class="ranking-balken-wrap"><div class="ranking-balken" style="width:90%"></div></div>
+        <div class="ranking-zahl">9 Rekorde</div>
+      </div>
+      <div class="ranking-zeile">
+        <div class="ranking-platz silber">2</div>
+        <div class="ranking-flagge">🇪🇹</div>
+        <div class="ranking-land">Äthiopien</div>
+        <div class="ranking-balken-wrap"><div class="ranking-balken" style="width:70%"></div></div>
+        <div class="ranking-zahl">7 Rekorde</div>
+      </div>
+      <div class="ranking-zeile">
+        <div class="ranking-platz bronze">3</div>
+        <div class="ranking-flagge">🇺🇸</div>
+        <div class="ranking-land">USA</div>
+        <div class="ranking-balken-wrap"><div class="ranking-balken" style="width:60%"></div></div>
+        <div class="ranking-zahl">6 Rekorde</div>
+      </div>
+      <div class="ranking-zeile">
+        <div class="ranking-platz">4</div>
+        <div class="ranking-flagge">🇨🇿</div>
+        <div class="ranking-land">Tschechien</div>
+        <div class="ranking-balken-wrap"><div class="ranking-balken" style="width:40%"></div></div>
+        <div class="ranking-zahl">4 Rekorde</div>
+      </div>
+      <div class="ranking-zeile">
+        <div class="ranking-platz">5</div>
+        <div class="ranking-flagge">🇯🇲</div>
+        <div class="ranking-land">Jamaika</div>
+        <div class="ranking-balken-wrap"><div class="ranking-balken" style="width:30%"></div></div>
+        <div class="ranking-zahl">3 Rekorde</div>
+      </div>
+      <div class="ranking-zeile">
+        <div class="ranking-platz">6</div>
+        <div class="ranking-flagge">🇺🇬</div>
+        <div class="ranking-land">Uganda</div>
+        <div class="ranking-balken-wrap"><div class="ranking-balken" style="width:20%"></div></div>
+        <div class="ranking-zahl">2 Rekorde</div>
+      </div>
+      <div class="ranking-zeile">
+        <div class="ranking-platz">7</div>
+        <div class="ranking-flagge">🇲🇦</div>
+        <div class="ranking-land">Marokko</div>
+        <div class="ranking-balken-wrap"><div class="ranking-balken" style="width:10%"></div></div>
+        <div class="ranking-zahl">1 Rekord</div>
+      </div>
+      <div class="ranking-zeile">
+        <div class="ranking-platz">7</div>
+        <div class="ranking-flagge">🇩🇪</div>
+        <div class="ranking-land">Deutschland</div>
+        <div class="ranking-balken-wrap"><div class="ranking-balken" style="width:10%"></div></div>
+        <div class="ranking-zahl">1 Rekord</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- PACE-RECHNER -->
+  <section id="pace">
+    <div class="section-title">⏱️ <span>Pace-Rechner</span></div>
+    <div class="pace-box">
+      <p class="pace-desc">Gib deine Distanz und Zeit ein – wir zeigen dir dein Tempo und wo du im Vergleich zum Weltrekord stehst!</p>
+
+      <div class="pace-inputs">
+        <div class="pace-field">
+          <label>Distanz</label>
+          <select id="pace-distanz" onchange="paceDistanzWechsel()">
+            <option value="1">1 km</option>
+            <option value="1.5">1,5 km</option>
+            <option value="5" selected>5 km</option>
+            <option value="10">10 km</option>
+            <option value="21.0975">Halbmarathon</option>
+            <option value="42.195">Marathon</option>
+            <option value="custom">Eigene…</option>
+          </select>
+        </div>
+        <div class="pace-field" id="pace-custom-wrap" style="display:none">
+          <label>Eigene Distanz (km)</label>
+          <input type="number" id="pace-custom-km" placeholder="z.B. 8" min="0.1" step="0.1">
+        </div>
+        <div class="pace-field">
+          <label>Zeit</label>
+          <div class="zeit-row">
+            <input type="number" id="pace-h"   placeholder="Std" min="0" max="23">
+            <span class="zeit-sep">:</span>
+            <input type="number" id="pace-min" placeholder="Min" min="0" max="59">
+            <span class="zeit-sep">:</span>
+            <input type="number" id="pace-sek" placeholder="Sek" min="0" max="59">
+          </div>
+        </div>
+      </div>
+
+      <button class="pace-btn" onclick="paceBerechnen()">🏃 Berechnen</button>
+
+      <div id="pace-ergebnis" class="pace-ergebnis" style="display:none">
+        <div class="pace-karten">
+          <div class="pace-karte">
+            <div class="pace-karte-label">Pace</div>
+            <div class="pace-karte-wert" id="pace-val">–</div>
+            <div class="pace-karte-unit">min / km</div>
+          </div>
+          <div class="pace-karte">
+            <div class="pace-karte-label">Geschwindigkeit</div>
+            <div class="pace-karte-wert" id="speed-val">–</div>
+            <div class="pace-karte-unit">km/h</div>
+          </div>
+        </div>
+        <div id="pace-vergleich" class="pace-vergleich"></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- REGELN -->
+  <section id="regeln">
+    <div class="section-title">📖 <span>Regeln – einfach erklärt</span></div>
+    <div class="regeln-grid">
+      <div class="regel-karte">
+        <h3>🏃 Langlauf – So geht's</h3>
+        <ul>
+          <li>Gelaufen wird auf der Tartanbahn im Stadion</li>
+          <li>Beim Start wartest du auf den Startschuss</li>
+          <li>Du musst in deiner Bahn bleiben (bei kurzen Strecken)</li>
+          <li>Wer zuerst die Ziellinie überquert, gewinnt</li>
+          <li>Beim Marathon läuft man 42,195 km – auch durch die Stadt!</li>
+          <li>Doping ist verboten und führt zur Disqualifikation</li>
+        </ul>
+      </div>
+      <div class="regel-karte">
+        <h3>🥍 Speerwurf – So geht's</h3>
+        <ul>
+          <li>Der Speer wird mit einer Hand über die Schulter geworfen</li>
+          <li>Du hast einen Anlauf von ca. 30 Metern</li>
+          <li>Die Abwurflinie darf nicht übertreten werden</li>
+          <li>Der Speer muss mit der Spitze zuerst landen</li>
+          <li>Jeder Athlet hat 6 Versuche</li>
+          <li>Der weiteste gültige Wurf zählt als Ergebnis</li>
+        </ul>
+      </div>
+      <div class="regel-karte">
+        <h3>🎽 Ausrüstung Langlauf</h3>
+        <ul>
+          <li>Laufschuhe mit dünner, leichter Sohle</li>
+          <li>Leichtes Trikot und kurze Hose</li>
+          <li>Startnummer auf der Brust</li>
+          <li>Bei Marathons: Uhr zum Zeitmessen erlaubt</li>
+        </ul>
+      </div>
+      <div class="regel-karte">
+        <h3>🎽 Ausrüstung Speerwurf</h3>
+        <ul>
+          <li>Speer aus Metall oder Carbon, ca. 800g (Männer)</li>
+          <li>Länge: mindestens 2,60 m (Männer)</li>
+          <li>Feste Schuhe mit Spikes für Grip</li>
+          <li>Keine Handschuhe beim Wurf erlaubt</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <div class="section-title">🎮 <span>Quiz – Teste dein Wissen!</span></div>
+    <div class="quiz-box">
+      <h3 id="quiz-frage"></h3>
+      <p id="quiz-tipp"></p>
+      <div class="quiz-optionen" id="quiz-optionen"></div>
+      <div id="quiz-feedback"></div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- WETTKAMPF-KALENDER -->
+  <section id="kalender">
+    <div class="section-title">📅 <span>Wettkampf-Kalender 2026</span></div>
+    <p style="color:#aaa; margin-bottom:25px;">Die wichtigsten Leichtathletik-Events dieses Jahr – sei dabei!</p>
+    <div class="kalender-liste">
+      <div class="kalender-karte vergangen">
+        <div class="kalender-datum"><span class="kalender-monat">Jan</span><span class="kalender-tag">18</span></div>
+        <div class="kalender-info"><div class="kalender-name">🏃 Deutsche Hallenmeisterschaften</div><div class="kalender-detail">📍 Leipzig &nbsp;|&nbsp; 🏅 Sprint, Sprung, Wurf</div><div class="kalender-status vergangen-label">✅ Abgeschlossen</div></div>
+      </div>
+      <div class="kalender-karte vergangen">
+        <div class="kalender-datum"><span class="kalender-monat">Mär</span><span class="kalender-tag">07</span></div>
+        <div class="kalender-info"><div class="kalender-name">🌍 Hallen-WM</div><div class="kalender-detail">📍 Nanjing, China &nbsp;|&nbsp; 🏅 Alle Disziplinen</div><div class="kalender-status vergangen-label">✅ Abgeschlossen</div></div>
+      </div>
+      <div class="kalender-karte aktuell">
+        <div class="kalender-datum"><span class="kalender-monat">Mai</span><span class="kalender-tag">10</span></div>
+        <div class="kalender-info"><div class="kalender-name">⭐ Diamond League – Doha</div><div class="kalender-detail">📍 Doha, Katar &nbsp;|&nbsp; 🏅 Weltklasse-Athleten live</div><div class="kalender-status aktuell-label">🔥 Bald!</div></div>
+      </div>
+      <div class="kalender-karte">
+        <div class="kalender-datum"><span class="kalender-monat">Jun</span><span class="kalender-tag">20</span></div>
+        <div class="kalender-info"><div class="kalender-name">🇩🇪 Deutsche Meisterschaften</div><div class="kalender-detail">📍 Braunschweig &nbsp;|&nbsp; 🏅 Alle Disziplinen</div><div class="kalender-status">📌 Geplant</div></div>
+      </div>
+      <div class="kalender-karte">
+        <div class="kalender-datum"><span class="kalender-monat">Aug</span><span class="kalender-tag">14</span></div>
+        <div class="kalender-info"><div class="kalender-name">🇪🇺 Europameisterschaften</div><div class="kalender-detail">📍 Mailand, Italien &nbsp;|&nbsp; 🏅 Alle Disziplinen</div><div class="kalender-status">📌 Geplant</div></div>
+      </div>
+      <div class="kalender-karte">
+        <div class="kalender-datum"><span class="kalender-monat">Sep</span><span class="kalender-tag">05</span></div>
+        <div class="kalender-info"><div class="kalender-name">🌍 Weltmeisterschaften</div><div class="kalender-detail">📍 Tokio, Japan &nbsp;|&nbsp; 🏅 Alle Disziplinen</div><div class="kalender-status">📌 Geplant</div></div>
+      </div>
+      <div class="kalender-karte">
+        <div class="kalender-datum"><span class="kalender-monat">Okt</span><span class="kalender-tag">25</span></div>
+        <div class="kalender-info"><div class="kalender-name">🏙️ Berlin Marathon</div><div class="kalender-detail">📍 Berlin &nbsp;|&nbsp; 🏅 Marathon – jeder kann mitmachen!</div><div class="kalender-status">📌 Geplant</div></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- VEREIN FINDEN -->
+  <section id="verein">
+    <div class="section-title">🗺️ <span>Verein in der Nähe finden</span></div>
+    <div class="verein-box">
+      <p>Gib deine Postleitzahl ein und finde Leichtathletik-Vereine direkt in deiner Nähe!</p>
+      <div class="plz-row">
+        <input type="text" id="plz-input" placeholder="z.B. 50667" maxlength="5" inputmode="numeric">
+        <button class="plz-btn" onclick="vereinSuchen()">🔍 Verein suchen</button>
+      </div>
+      <div class="radius-row">
+        <label for="radius-slider">📍 Umkreis: <strong id="radius-wert">10</strong> km</label>
+        <input type="range" id="radius-slider" min="5" max="100" value="10" step="5" oninput="document.getElementById('radius-wert').textContent = this.value">
+      </div>
+      <p id="plz-fehler">⚠️ Bitte gib eine gültige 5-stellige Postleitzahl ein!</p>
+      <div id="verein-ergebnisse"></div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- STECKBRIEF MODAL -->
+  <div id="steckbrief-overlay" class="steckbrief-overlay" onclick="schliesseSteckbrief()">
+    <div class="steckbrief-modal" onclick="event.stopPropagation()">
+      <button class="steckbrief-close" onclick="schliesseSteckbrief()">✕</button>
+      <div class="steckbrief-emoji" id="modal-emoji"></div>
+      <h2 class="steckbrief-name" id="modal-name"></h2>
+      <div class="steckbrief-tags" id="modal-tags"></div>
+      <p class="steckbrief-text" id="modal-text"></p>
+      <div class="steckbrief-facts" id="modal-facts"></div>
+    </div>
+  </div>
+
+  <!-- SPIEL BANNER -->
+  <section style="text-align:center; padding: 50px 20px;">
+    <div class="section-title" style="justify-content:center;">🎮 <span>Mini-Spiel</span></div>
+    <p style="color:#aaa; margin-bottom:25px; font-size:1.05em;">Teste dein Gefühl für das perfekte Staffel-Timing!</p>
+    <a href="staffel.html" class="hero-btn">🏅 Staffel-Timing spielen</a>
+  </section>
+
+  <hr class="divider">
+
+  <!-- FOOTER -->
+  <footer>
+    <p>🏃 Lauf los! – Dein Einstieg in die Leichtathletik</p>
+    <p>Erstellt beim Boys Day bei REWE 2026 | Daten: World Athletics | Vereinssuche: DLV</p>
+  </footer>
+
+  <script>
+    // FUN FACTS
+    const funFacts = [
+      "⚡ Usain Bolt lief die 100 Meter in 9,58 Sekunden – das sind über 44 km/h! Schneller als ein Fahrrad bergab.",
+      "⚡ Jan Železný warf den Speer 98,48 Meter weit – das ist länger als ein Fußballfeld!",
+      "⚡ Der Marathon ist genau 42,195 km lang. Diese Distanz wurde 1908 bei den Olympischen Spielen in London festgelegt.",
+      "⚡ Faith Kipyegon aus Kenia hat ihren eigenen 1.500m-Weltrekord dreimal in Folge gebrochen!",
+      "⚡ Kelvin Kiptum lief den Marathon in 2:00:35 – das sind 2 Minuten und 51 Sekunden pro Kilometer, 42 km am Stück!",
+      "⚡ Kenia und Äthiopien dominieren den Langlauf. Ihr Geheimnis? Beide Länder liegen auf über 2.000 Meter Höhe – das trainiert die Lungen automatisch!",
+      "⚡ Der Speer der Männer ist mindestens 2,60 Meter lang und wiegt 800 Gramm – so schwer wie eine große Wasserflasche!",
+      "⚡ Ruth Chepngetich lief den Frauen-Marathon 2024 in 2:09:56 – das ist ein neuer Weltrekord!",
+      "⚡ Beim Speerwurf hat jeder Athlet 6 Versuche. Nur der weiteste zählt!",
+      "⚡ Joshua Cheptegei aus Uganda hält BEIDE Weltrekorde – über 5.000m UND 10.000m!"
+    ];
+
+    let letzterIndex = -1;
+
+    function zufaelligerFunFact() {
+      let index;
+      do { index = Math.floor(Math.random() * funFacts.length); } while (index === letzterIndex);
+      letzterIndex = index;
+      return funFacts[index];
+    }
+
+    // Beim Laden sofort anzeigen
+    document.getElementById('funfact-text').textContent = zufaelligerFunFact();
+
+    // Nav und Läufer beim Scrollen
+    window.addEventListener('scroll', function() {
+      const nav = document.querySelector('nav');
+      const laeufer = document.getElementById('laeufer');
+      if (window.scrollY > 50) {
+        nav.classList.add('versteckt');
+        laeufer.classList.add('sichtbar');
+      } else {
+        nav.classList.remove('versteckt');
+        laeufer.classList.remove('sichtbar');
+      }
+    });
+
+
+    // QUIZ
+    const quizFragen = [
+      {
+        frage: "Wie weit flog der Weltrekord-Speer von Jan Železný?",
+        tipp: "Tipp: Das ist länger als ein Fußballfeld! 🤔",
+        antworten: ["72 Meter", "85 Meter", "98,48 Meter", "110 Meter"],
+        richtig: "98,48 Meter",
+        erklaerung: "98,48 Meter – fast so lang wie ein Fußballfeld!"
+      },
+      {
+        frage: "Wie lang ist ein Marathon?",
+        tipp: "Tipp: Es ist eine sehr lange Strecke durch die Stadt! 🤔",
+        antworten: ["30 km", "38,5 km", "42,195 km", "50 km"],
+        richtig: "42,195 km",
+        erklaerung: "42,195 km – das entspricht etwa 2:51 min pro Kilometer!"
+      },
+      {
+        frage: "Wie schnell lief Usain Bolt die 100 Meter?",
+        tipp: "Tipp: Schneller als ein Fahrrad bergab! 🤔",
+        antworten: ["9,27 Sek.", "9,58 Sek.", "9,84 Sek.", "10,12 Sek."],
+        richtig: "9,58 Sek.",
+        erklaerung: "9,58 Sekunden – das sind über 44 km/h!"
+      },
+      {
+        frage: "Wie viele Versuche hat ein Athlet beim Speerwurf?",
+        tipp: "Tipp: Es sind mehr als 3! 🤔",
+        antworten: ["3 Versuche", "4 Versuche", "5 Versuche", "6 Versuche"],
+        richtig: "6 Versuche",
+        erklaerung: "6 Versuche – nur der weiteste zählt!"
+      },
+      {
+        frage: "Wie viele Disziplinen hat der Zehnkampf?",
+        tipp: "Tipp: Der Name verrät es schon! 🤔",
+        antworten: ["7 Disziplinen", "8 Disziplinen", "9 Disziplinen", "10 Disziplinen"],
+        richtig: "10 Disziplinen",
+        erklaerung: "10 Disziplinen in 2 Tagen – die härteste Prüfung der Leichtathletik!"
+      },
+      {
+        frage: "Wie schwer ist der Speer bei den Männern?",
+        tipp: "Tipp: So schwer wie eine große Wasserflasche! 🤔",
+        antworten: ["400 Gramm", "600 Gramm", "800 Gramm", "1.000 Gramm"],
+        richtig: "800 Gramm",
+        erklaerung: "800 Gramm – und mindestens 2,60 Meter lang!"
+      },
+    ];
+
+    function quizLaden() {
+      const q = quizFragen[Math.floor(Math.random() * quizFragen.length)];
+      document.getElementById('quiz-frage').textContent = q.frage;
+      document.getElementById('quiz-tipp').textContent = q.tipp;
+      document.getElementById('quiz-feedback').textContent = '';
+      document.getElementById('quiz-feedback').style.color = '';
+      const container = document.getElementById('quiz-optionen');
+      container.innerHTML = '';
+      q.antworten.forEach(a => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-btn';
+        btn.textContent = a;
+        btn.onclick = function() { antwort(btn, a === q.richtig, q.richtig, q.erklaerung); };
+        container.appendChild(btn);
+      });
+    }
+
+    function antwort(btn, richtig, richtigeAntwort, erklaerung) {
+      const alle = document.querySelectorAll('.quiz-btn');
+      alle.forEach(b => b.disabled = true);
+      const feedback = document.getElementById('quiz-feedback');
+      if (richtig) {
+        btn.classList.add('richtig');
+        feedback.style.color = '#27ae60';
+        feedback.textContent = '🎉 Richtig! ' + erklaerung;
+      } else {
+        btn.classList.add('falsch');
+        feedback.style.color = '#e74c3c';
+        feedback.textContent = '❌ Leider falsch. Richtig ist: ' + richtigeAntwort;
+        alle.forEach(b => { if (b.textContent === richtigeAntwort) b.classList.add('richtig'); });
+      }
+    }
+
+    quizLaden();
+
+    // STECKBRIEFE
+    const steckbriefe = {
+      hicham: {
+        emoji: '🇲🇦',
+        name: 'Hicham El Guerrouj',
+        tags: ['Marokko', '1.500 m', 'Mittelstrecke'],
+        text: 'Hicham El Guerrouj gilt als einer der besten Mittelstreckenläufer aller Zeiten. Er wurde 1974 in Berkane, Marokko, geboren und dominierte die Mittelstrecke in den späten 1990ern und frühen 2000ern. Sein Spitzname ist „Der König der Meile".',
+        facts: ['📅 Geburtsjahr: 1974', '🏅 4× Weltmeister über 1.500 m', '🥇 Olympiagold 2004 über 1.500 m UND 5.000 m', '📏 Weltrekord seit 1998 – seit über 25 Jahren ungebrochen!'],
+      },
+      faith: {
+        emoji: '🇰🇪',
+        name: 'Faith Kipyegon',
+        tags: ['Kenia', '1.500 m', 'Mittelstrecke'],
+        text: 'Faith Kipyegon ist die schnellste Frau über 1.500 m aller Zeiten. Die Kenianerin wurde 1994 geboren und ist dafür bekannt, ihren eigenen Weltrekord gleich dreimal in Folge gebrochen zu haben – ein absolutes Ausnahmetalent!',
+        facts: ['📅 Geburtsjahr: 1994', '🥇 3× Olympiasiegerin über 1.500 m (2016, 2020, 2024)', '🏆 Mehrfache Weltmeisterin', '⚡ Brach ihren eigenen WR 2023 gleich dreimal!'],
+      },
+      cheptegei: {
+        emoji: '🇺🇬',
+        name: 'Joshua Cheptegei',
+        tags: ['Uganda', '5.000 m', '10.000 m'],
+        text: 'Joshua Cheptegei ist der schnellste Langstreckenläufer der Welt. Der Ugander hält gleich zwei Weltrekorde – über 5.000 m und 10.000 m. Er wurde 1996 geboren und trainiert auf über 2.000 Meter Höhe, was seine Lungen extrem leistungsfähig macht.',
+        facts: ['📅 Geburtsjahr: 1996', '🏅 Hält WR über 5.000 m UND 10.000 m', '🥇 Olympiasieger über 10.000 m (Tokio 2020)', '🌍 Trainiert in Kapchorwa, Uganda – auf 2.300 m Höhe'],
+      },
+      gudaf: {
+        emoji: '🇪🇹',
+        name: 'Gudaf Tsegay',
+        tags: ['Äthiopien', '5.000 m', 'Langstrecke'],
+        text: 'Gudaf Tsegay ist eine äthiopische Langstreckenläuferin, geboren 1997. Sie stellte 2023 den Weltrekord über 5.000 m auf und zählt zu den besten Läuferinnen der Welt. Äthiopien ist bekannt für seine Höhentraining-Tradition.',
+        facts: ['📅 Geburtsjahr: 1997', '🏆 Weltrekord über 5.000 m seit 2023', '🥈 Olympia-Silber über 1.500 m (Tokio 2020)', '🌍 Kommt aus Tigray, Äthiopien'],
+      },
+      gidey: {
+        emoji: '🇪🇹',
+        name: 'Letesenbet Gidey',
+        tags: ['Äthiopien', '10.000 m', 'Langstrecke'],
+        text: 'Letesenbet Gidey ist eine der erfolgreichsten Läuferinnen der Welt. Die Äthiopierin, geboren 1998, ist für ihre beeindruckende Ausdauer und ihren kraftvollen Schlussspurt bekannt. Sie hat mehrere Weltrekorde aufgestellt.',
+        facts: ['📅 Geburtsjahr: 1998', '🏆 Weltrekord über 10.000 m seit 2021', '🥈 Olympia-Silber über 10.000 m (Tokio 2020)', '⚡ Stellte 2021 innerhalb weniger Monate zwei Weltrekorde auf'],
+      },
+      kiptum: {
+        emoji: '🇰🇪',
+        name: 'Kelvin Kiptum',
+        tags: ['Kenia', 'Marathon', 'Langstrecke'],
+        text: 'Kelvin Kiptum war ein keniansicher Marathon-Ausnahmeläufer, geboren 2000. Er lief 2023 in Chicago den Marathon-Weltrekord und war erst 23 Jahre alt – der jüngste Marathon-Weltrekordhalter aller Zeiten. Leider verstarb er im Februar 2024 bei einem Unfall.',
+        facts: ['📅 Geburtsjahr: 2000', '🏆 Marathon-Weltrekord: 2:00:35 (Chicago 2023)', '⚡ Jüngster Marathon-Weltrekordhalter aller Zeiten', '🕊️ Verstarb im Februar 2024 – sein Rekord bleibt unvergessen'],
+      },
+      ruth: {
+        emoji: '🇰🇪',
+        name: 'Ruth Chepngetich',
+        tags: ['Kenia', 'Marathon', 'Langstrecke'],
+        text: 'Ruth Chepngetich ist eine der besten Marathonläuferinnen der Welt. Die Kenianerin, geboren 1994, lief 2024 in Chicago den Frauen-Marathon-Weltrekord und unterbot dabei die magische 2:10-Stunden-Marke als erste Frau überhaupt.',
+        facts: ['📅 Geburtsjahr: 1994', '🏆 Marathon-Weltrekord: 2:09:56 (Chicago 2024)', '🥇 Erste Frau unter 2:10 Stunden im Marathon', '🌍 3× Chicago-Marathon-Siegerin'],
+      },
+      zelezny: {
+        emoji: '🇨🇿',
+        name: 'Jan Železný',
+        tags: ['Tschechien', 'Speerwurf'],
+        text: 'Jan Železný gilt als der beste Speerwerfer aller Zeiten. Der Tscheche wurde 1966 geboren und dominierte den Speerwurf über zwei Jahrzehnte. Sein Weltrekord von 98,48 m aus dem Jahr 1996 ist bis heute unerreicht.',
+        facts: ['📅 Geburtsjahr: 1966', '🥇 3× Olympiasieger (1992, 1996, 2000)', '🏆 3× Weltmeister', '📏 Weltrekord: 98,48 m – fast so lang wie ein Fußballfeld!'],
+      },
+      spotakova: {
+        emoji: '🇨🇿',
+        name: 'Barbora Špotáková',
+        tags: ['Tschechien', 'Speerwurf'],
+        text: 'Barbora Špotáková ist die erfolgreichste Speerwerferin der Geschichte. Die Tschechin, geboren 1981, gewann zweimal olympisches Gold und hält seit 2008 den Weltrekord. Sie ist bekannt für ihre explosive Kraft und präzise Wurftechnik.',
+        facts: ['📅 Geburtsjahr: 1981', '🥇 2× Olympiasiegerin (2008, 2012)', '🏆 2× Weltmeisterin', '📏 Weltrekord: 72,28 m seit 2008'],
+      },
+    };
+
+    function zeigeSteckbrief(id) {
+      const s = steckbriefe[id];
+      if (!s) return;
+      document.getElementById('modal-emoji').textContent = s.emoji;
+      document.getElementById('modal-name').textContent  = s.name;
+      document.getElementById('modal-tags').innerHTML    = s.tags.map(t => `<span class="steckbrief-tag">${t}</span>`).join('');
+      document.getElementById('modal-text').textContent  = s.text;
+      document.getElementById('modal-facts').innerHTML   = s.facts.map(f => `<div class="steckbrief-fact">${f}</div>`).join('');
+      document.getElementById('steckbrief-overlay').classList.add('aktiv');
+    }
+
+    function schliesseSteckbrief() {
+      document.getElementById('steckbrief-overlay').classList.remove('aktiv');
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') schliesseSteckbrief(); });
+
+    // PACE-RECHNER
+    const wrPaces = {
+      1:        { sek: 206,    label: "1 km" },
+      1.5:      { sek: 206,    label: "1,5 km" },
+      5:        { sek: 755.36, label: "5 km" },
+      10:       { sek: 1571,   label: "10 km" },
+      21.0975:  { sek: 3512,   label: "Halbmarathon" },
+      42.195:   { sek: 7235,   label: "Marathon" },
+    };
+
+    function paceDistanzWechsel() {
+      const val = document.getElementById('pace-distanz').value;
+      document.getElementById('pace-custom-wrap').style.display = val === 'custom' ? 'block' : 'none';
+    }
+
+    function sek2str(sek) {
+      const m = Math.floor(sek / 60);
+      const s = Math.round(sek % 60);
+      return m + ':' + String(s).padStart(2, '0');
+    }
+
+    function paceBerechnen() {
+      const distanzSelect = document.getElementById('pace-distanz').value;
+      const km = distanzSelect === 'custom'
+        ? parseFloat(document.getElementById('pace-custom-km').value)
+        : parseFloat(distanzSelect);
+
+      const h   = parseInt(document.getElementById('pace-h').value)   || 0;
+      const min = parseInt(document.getElementById('pace-min').value) || 0;
+      const sek = parseInt(document.getElementById('pace-sek').value) || 0;
+      const gesamtSek = h * 3600 + min * 60 + sek;
+
+      if (!km || km <= 0 || gesamtSek <= 0) {
+        alert('Bitte Distanz und Zeit eingeben!');
+        return;
+      }
+
+      const paceSek   = gesamtSek / km;
+      const speedKmh  = (km / gesamtSek) * 3600;
+
+      document.getElementById('pace-val').textContent  = sek2str(paceSek);
+      document.getElementById('speed-val').textContent = speedKmh.toFixed(1);
+
+      const ergebnis = document.getElementById('pace-ergebnis');
+      ergebnis.style.display = 'block';
+
+      const aufmunterungen = {
+        super: [
+          '🏆 Unglaublich – du läufst auf absolutem Weltklasse-Niveau! Das ist einfach sensationell!',
+          '🏆 Krass! Mit diesem Tempo hast du wirklich ein außergewöhnliches Talent – bleib dabei!',
+          '🏆 Das ist Elite-Sport! Du solltest unbedingt einem Verein beitreten – die würden dich sofort nehmen!',
+        ],
+        schnell: [
+          '🔥 Wow, du bist richtig schnell unterwegs! Mit so einem Tempo machst du wirklich Eindruck – weiter so!',
+          '🔥 Hammer-Tempo! Du läufst schneller als die meisten anderen – das ist richtig stark!',
+          '🔥 Respekt! Dieses Tempo können nicht viele mithalten – du bist auf einem super Level!',
+        ],
+        gut: [
+          '💪 Stark gelaufen! Dein Tempo ist echt beeindruckend – mit etwas Training holst du noch mehr raus!',
+          '💪 Sehr schön! Du läufst wirklich gut – bleib dran und du wirst bald noch schneller sein!',
+          '💪 Das ist ein tolles Ergebnis! Mit regelmäßigem Training steigerst du dich locker weiter!',
+        ],
+        solide: [
+          '👍 Super Tempo! Du bist auf einem richtig guten Weg – bleib dran und du wirst immer schneller!',
+          '👍 Gut gemacht! Jedes Training zahlt sich aus – du wirst von Mal zu Mal besser!',
+          '👍 Schönes Ergebnis! Mit Ausdauer und Spaß beim Laufen kommst du noch weit!',
+        ],
+        anfaenger: [
+          '🏃 Toll, dass du läufst! Jeder Schritt zählt – mit jeder Einheit wirst du schneller und stärker. Lauf los!',
+          '🏃 Jeder Profi hat mal als Anfänger angefangen – du bist auf dem richtigen Weg, weitermachen!',
+          '🏃 Das Wichtigste ist, dass du dabei bist! Bleib am Ball und du wirst dich schon bald verbessern!',
+        ],
+      };
+
+      let kategorie = '';
+      if (paceSek < 180)      kategorie = 'super';
+      else if (paceSek < 240) kategorie = 'schnell';
+      else if (paceSek < 300) kategorie = 'gut';
+      else if (paceSek < 420) kategorie = 'solide';
+      else                    kategorie = 'anfaenger';
+
+      const liste = aufmunterungen[kategorie];
+      const text = liste[Math.floor(Math.random() * liste.length)];
+
+      document.getElementById('pace-vergleich').innerHTML = `<strong>${text}</strong>`;
+    }
+
+    // HAMBURGER MENÜ
+    function toggleMenu() {
+      document.getElementById('nav-menu').classList.toggle('offen');
+    }
+    function closeMenu() {
+      document.getElementById('nav-menu').classList.remove('offen');
+    }
+
+    // FORMULAR
+    function formAbsenden(e) {
+      e.preventDefault();
+      document.getElementById('trainings-form').style.display = 'none';
+      document.getElementById('form-erfolg').style.display = 'block';
+    }
+
+    // VEREINSDATEN
+    const vereine = [
+      // ── NORDRHEIN-WESTFALEN ──
+      { name: "LC Köln Leichtathletik",            ort: "Köln",             disziplinen: "Laufen, Speerwurf, Sprung",        kontakt: "info@lc-koeln.de",                   lat: 50.938, lng: 6.960 },
+      { name: "ASV Köln",                          ort: "Köln",             disziplinen: "Sprint, Langlauf, Mehrkampf",      kontakt: "info@asv-koeln.de",                  lat: 50.951, lng: 6.923 },
+      { name: "Leichtathletik Köln West",          ort: "Köln",             disziplinen: "Langlauf, Hürden, Sprung",         kontakt: "kontakt@la-koeln-west.de",           lat: 50.932, lng: 6.853 },
+      { name: "TuS Köln rrh.",                     ort: "Köln-Mülheim",     disziplinen: "Sprint, Langlauf, Sprung, Wurf",   kontakt: "info@tus-koeln-rrh.de",              lat: 50.962, lng: 7.013 },
+      { name: "TV Köln 1896",                      ort: "Köln",             disziplinen: "Alle Disziplinen",                 kontakt: "la@tv-koeln.de",                     lat: 50.945, lng: 6.942 },
+      { name: "TSV Bayer 04 Leverkusen",           ort: "Leverkusen",       disziplinen: "Sprint, Langlauf, Sprung, Wurf",   kontakt: "la@bayer04.de",                      lat: 51.045, lng: 6.984 },
+      { name: "LC Leverkusen",                     ort: "Leverkusen",       disziplinen: "Alle Disziplinen",                 kontakt: "info@lc-leverkusen.de",              lat: 51.032, lng: 7.002 },
+      { name: "TV Bonn Leichtathletik",            ort: "Bonn",             disziplinen: "Sprint, Speerwurf, Marathon",      kontakt: "info@tvbonn-la.de",                  lat: 50.735, lng: 7.099 },
+      { name: "Bonner LC",                         ort: "Bonn",             disziplinen: "Langlauf, Staffel, Weitsprung",    kontakt: "info@bonnerlc.de",                   lat: 50.743, lng: 7.083 },
+      { name: "TSV Düsseldorf Athletik",           ort: "Düsseldorf",       disziplinen: "Alle Disziplinen",                 kontakt: "info@tsv-duesseldorf.de",            lat: 51.225, lng: 6.776 },
+      { name: "LAV Düsseldorf",                    ort: "Düsseldorf",       disziplinen: "Sprint, Diskus, Hochsprung",       kontakt: "info@lav-duesseldorf.de",            lat: 51.246, lng: 6.794 },
+      { name: "LC Düsseldorf",                     ort: "Düsseldorf",       disziplinen: "Langlauf, Staffel, Mehrkampf",     kontakt: "info@lc-duesseldorf.de",             lat: 51.230, lng: 6.800 },
+      { name: "LC Dortmund",                       ort: "Dortmund",         disziplinen: "Sprint, Langlauf, Mehrkampf",      kontakt: "info@lc-dortmund.de",                lat: 51.514, lng: 7.468 },
+      { name: "TSC Dortmund",                      ort: "Dortmund",         disziplinen: "Alle Disziplinen",                 kontakt: "info@tsc-dortmund.de",               lat: 51.521, lng: 7.445 },
+      { name: "Leichtathletikclub Essen",          ort: "Essen",            disziplinen: "Alle Disziplinen",                 kontakt: "info@la-essen.de",                   lat: 51.455, lng: 7.011 },
+      { name: "TV Essen Leichtathletik",           ort: "Essen",            disziplinen: "Sprint, Sprung, Staffel",          kontakt: "la@tv-essen.de",                     lat: 51.462, lng: 7.025 },
+      { name: "TSV Bochum Leichtathletik",         ort: "Bochum",           disziplinen: "Sprint, Sprung, Wurf",             kontakt: "la@tsv-bochum.de",                   lat: 51.482, lng: 7.219 },
+      { name: "LC Bochum",                         ort: "Bochum",           disziplinen: "Langlauf, Hürden, Mehrkampf",      kontakt: "info@lc-bochum.de",                  lat: 51.475, lng: 7.228 },
+      { name: "LG Duisburg",                       ort: "Duisburg",         disziplinen: "Langlauf, Staffel, Hürden",        kontakt: "info@lg-duisburg.de",                lat: 51.435, lng: 6.762 },
+      { name: "TV Wuppertal Leichtathletik",       ort: "Wuppertal",        disziplinen: "Sprint, Weitsprung, Hochsprung",   kontakt: "la@tv-wuppertal.de",                 lat: 51.257, lng: 7.150 },
+      { name: "TV Gelsenkirchen Leichtathletik",   ort: "Gelsenkirchen",    disziplinen: "Sprint, Sprung, Wurf",             kontakt: "la@tv-ge.de",                        lat: 51.517, lng: 7.086 },
+      { name: "LAV Oberhausen",                    ort: "Oberhausen",       disziplinen: "Alle Disziplinen",                 kontakt: "info@lav-oberhausen.de",             lat: 51.470, lng: 6.851 },
+      { name: "LC Krefeld",                        ort: "Krefeld",          disziplinen: "Langlauf, Hürden, Staffel",        kontakt: "info@lc-krefeld.de",                 lat: 51.336, lng: 6.563 },
+      { name: "LC Mönchengladbach",                ort: "Mönchengladbach",  disziplinen: "Sprint, Sprung, Mehrkampf",        kontakt: "info@lc-mg.de",                      lat: 51.195, lng: 6.435 },
+      { name: "TV Aachen Leichtathletik",          ort: "Aachen",           disziplinen: "Alle Disziplinen",                 kontakt: "la@tv-aachen.de",                    lat: 50.776, lng: 6.084 },
+      { name: "LC Aachen",                         ort: "Aachen",           disziplinen: "Langlauf, Staffel, Sprung",        kontakt: "info@lc-aachen.de",                  lat: 50.768, lng: 6.091 },
+      { name: "TV Münster Leichtathletik",         ort: "Münster",          disziplinen: "Alle Disziplinen",                 kontakt: "la@tv-muenster.de",                  lat: 51.962, lng: 7.628 },
+      { name: "USC Münster Leichtathletik",        ort: "Münster",          disziplinen: "Sprint, Sprung, Mehrkampf",        kontakt: "la@usc-muenster.de",                 lat: 51.970, lng: 7.615 },
+      { name: "LC Bielefeld",                      ort: "Bielefeld",        disziplinen: "Sprint, Hochsprung, Mehrkampf",    kontakt: "info@lc-bielefeld.de",               lat: 51.995, lng: 8.883 },
+      { name: "TSV Bielefeld Leichtathletik",      ort: "Bielefeld",        disziplinen: "Alle Disziplinen",                 kontakt: "la@tsv-bielefeld.de",                lat: 51.982, lng: 8.870 },
+      { name: "LG Paderborn",                      ort: "Paderborn",        disziplinen: "Langlauf, Staffel, Hürden",        kontakt: "info@lg-paderborn.de",               lat: 51.719, lng: 8.757 },
+      { name: "TV Siegen Leichtathletik",          ort: "Siegen",           disziplinen: "Sprint, Sprung, Wurf",             kontakt: "la@tv-siegen.de",                    lat: 50.874, lng: 8.023 },
+      { name: "LC Hamm",                           ort: "Hamm",             disziplinen: "Alle Disziplinen",                 kontakt: "info@lc-hamm.de",                    lat: 51.680, lng: 7.816 },
+      { name: "TV Recklinghausen Leichtathletik",  ort: "Recklinghausen",   disziplinen: "Sprint, Langlauf, Staffel",        kontakt: "la@tv-re.de",                        lat: 51.614, lng: 7.197 },
+      { name: "LC Hagen",                          ort: "Hagen",            disziplinen: "Langlauf, Hürden, Weitsprung",     kontakt: "info@lc-hagen.de",                   lat: 51.360, lng: 7.473 },
+      { name: "LG Solingen",                       ort: "Solingen",         disziplinen: "Sprint, Staffel, Mehrkampf",       kontakt: "info@lg-solingen.de",                lat: 51.170, lng: 7.083 },
+      { name: "TV Remscheid Leichtathletik",       ort: "Remscheid",        disziplinen: "Alle Disziplinen",                 kontakt: "la@tv-remscheid.de",                 lat: 51.180, lng: 7.191 },
+      { name: "LC Neuss",                          ort: "Neuss",            disziplinen: "Sprint, Sprung, Wurf",             kontakt: "info@lc-neuss.de",                   lat: 51.198, lng: 6.687 },
+      { name: "TV Viersen Leichtathletik",         ort: "Viersen",          disziplinen: "Langlauf, Hürden, Staffel",        kontakt: "la@tv-viersen.de",                   lat: 51.256, lng: 6.396 },
+      { name: "LC Bottrop",                        ort: "Bottrop",          disziplinen: "Alle Disziplinen",                 kontakt: "info@lc-bottrop.de",                 lat: 51.524, lng: 6.922 },
+      // ── HAMBURG ──
+      { name: "LG Hamburg Nord",                   ort: "Hamburg",          disziplinen: "Langlauf, Marathon, Staffel",      kontakt: "info@lg-hamburg-nord.de",            lat: 53.575, lng: 10.015 },
+      { name: "Hamburger SV Leichtathletik",       ort: "Hamburg",          disziplinen: "Sprint, Sprung, Wurf",             kontakt: "la@hsv.de",                          lat: 53.588, lng: 9.984 },
+      { name: "SC Alstertal Hamburg",              ort: "Hamburg",          disziplinen: "Langlauf, Hürden, Mehrkampf",      kontakt: "info@sc-alstertal.de",               lat: 53.647, lng: 10.049 },
+      { name: "MTV Hamburg Leichtathletik",        ort: "Hamburg",          disziplinen: "Alle Disziplinen",                 kontakt: "la@mtv-hamburg.de",                  lat: 53.562, lng: 9.971 },
+      { name: "LC Rapid Hamburg",                  ort: "Hamburg",          disziplinen: "Sprint, Staffel, Weitsprung",      kontakt: "info@lc-rapid.de",                   lat: 53.552, lng: 10.003 },
+      { name: "SC Victoria Hamburg",               ort: "Hamburg",          disziplinen: "Sprint, Sprung, Mehrkampf",        kontakt: "la@sc-victoria.de",                  lat: 53.571, lng: 9.978 },
+      // ── BERLIN ──
+      { name: "SC Berlin Leichtathletik",          ort: "Berlin",           disziplinen: "Alle Disziplinen",                 kontakt: "info@scberlin-la.de",                lat: 52.524, lng: 13.410 },
+      { name: "SCC Berlin",                        ort: "Berlin",           disziplinen: "Langlauf, Marathon, Hürden",       kontakt: "info@scc-berlin.de",                 lat: 52.507, lng: 13.335 },
+      { name: "LG Nord Berlin",                    ort: "Berlin",           disziplinen: "Sprint, Staffel, Weitsprung",      kontakt: "info@lg-nord-berlin.de",             lat: 52.554, lng: 13.394 },
+      { name: "Berliner TSC Leichtathletik",       ort: "Berlin",           disziplinen: "Wurf, Hochsprung, Mehrkampf",      kontakt: "la@berliner-tsc.de",                 lat: 52.478, lng: 13.437 },
+      { name: "LC Potsdam",                        ort: "Potsdam",          disziplinen: "Sprint, Langlauf, Staffel",        kontakt: "info@lc-potsdam.de",                 lat: 52.396, lng: 13.058 },
+      { name: "OSC Berlin",                        ort: "Berlin",           disziplinen: "Alle Disziplinen",                 kontakt: "info@osc-berlin.de",                 lat: 52.510, lng: 13.455 },
+      { name: "TiB Berlin Leichtathletik",         ort: "Berlin",           disziplinen: "Langlauf, Sprung, Mehrkampf",      kontakt: "la@tib-berlin.de",                   lat: 52.533, lng: 13.369 },
+      // ── BAYERN ──
+      { name: "TSV München Leichtathletik",        ort: "München",          disziplinen: "Sprint, Speerwurf, Hochsprung",    kontakt: "la@tsv-muenchen.de",                 lat: 48.137, lng: 11.576 },
+      { name: "MTV München",                       ort: "München",          disziplinen: "Langlauf, Mehrkampf, Staffel",     kontakt: "info@mtv-muenchen.de",               lat: 48.152, lng: 11.534 },
+      { name: "LG München-Ost",                    ort: "München",          disziplinen: "Alle Disziplinen",                 kontakt: "info@lg-muenchen-ost.de",            lat: 48.120, lng: 11.620 },
+      { name: "LAC München",                       ort: "München",          disziplinen: "Sprint, Staffel, Hürden",          kontakt: "info@lac-muenchen.de",               lat: 48.145, lng: 11.555 },
+      { name: "LAC Quelle Fürth",                  ort: "Fürth",            disziplinen: "Sprint, Staffel, Hochsprung",      kontakt: "info@lac-quelle.de",                 lat: 49.477, lng: 10.990 },
+      { name: "TSV 1846 Nürnberg Leichtathletik",  ort: "Nürnberg",         disziplinen: "Alle Disziplinen",                 kontakt: "la@tsv1846.de",                      lat: 49.441, lng: 11.059 },
+      { name: "LC Nürnberg",                       ort: "Nürnberg",         disziplinen: "Langlauf, Sprint, Sprung",         kontakt: "info@lc-nuernberg.de",               lat: 49.452, lng: 11.077 },
+      { name: "TSV Augsburg Leichtathletik",       ort: "Augsburg",         disziplinen: "Sprint, Langlauf, Diskus",         kontakt: "la@tsv-augsburg.de",                 lat: 48.370, lng: 10.898 },
+      { name: "LC Augsburg",                       ort: "Augsburg",         disziplinen: "Alle Disziplinen",                 kontakt: "info@lc-augsburg.de",                lat: 48.358, lng: 10.902 },
+      { name: "LC Regensburg",                     ort: "Regensburg",       disziplinen: "Langlauf, Marathon, Mehrkampf",    kontakt: "info@lc-regensburg.de",              lat: 49.013, lng: 12.101 },
+      { name: "LC Ingolstadt",                     ort: "Ingolstadt",       disziplinen: "Sprint, Weitsprung, Staffel",      kontakt: "info@lc-ingolstadt.de",              lat: 48.765, lng: 11.426 },
+      { name: "DJK Würzburg Leichtathletik",       ort: "Würzburg",         disziplinen: "Alle Disziplinen",                 kontakt: "la@djk-wuerzburg.de",                lat: 49.791, lng: 9.953 },
+      { name: "LC Erlangen",                       ort: "Erlangen",         disziplinen: "Sprint, Sprung, Staffel",          kontakt: "info@lc-erlangen.de",                lat: 49.598, lng: 11.004 },
+      { name: "TV Bamberg Leichtathletik",         ort: "Bamberg",          disziplinen: "Langlauf, Hürden, Wurf",           kontakt: "la@tv-bamberg.de",                   lat: 49.899, lng: 10.902 },
+      { name: "LC Landshut",                       ort: "Landshut",         disziplinen: "Sprint, Mehrkampf, Staffel",       kontakt: "info@lc-landshut.de",                lat: 48.537, lng: 12.151 },
+      { name: "LC Passau",                         ort: "Passau",           disziplinen: "Langlauf, Sprung, Staffel",        kontakt: "info@lc-passau.de",                  lat: 48.575, lng: 13.432 },
+      { name: "TSV Rosenheim Leichtathletik",      ort: "Rosenheim",        disziplinen: "Alle Disziplinen",                 kontakt: "la@tsv-rosenheim.de",                lat: 47.857, lng: 12.129 },
+      { name: "LC Kempten",                        ort: "Kempten",          disziplinen: "Sprint, Langlauf, Mehrkampf",      kontakt: "info@lc-kempten.de",                 lat: 47.726, lng: 10.315 },
+      // ── BADEN-WÜRTTEMBERG ──
+      { name: "VfB Stuttgart Leichtathletik",      ort: "Stuttgart",        disziplinen: "Sprint, Sprung, Staffel",          kontakt: "la@vfb.de",                          lat: 48.783, lng: 9.183 },
+      { name: "TSV Stuttgart Leichtathletik",      ort: "Stuttgart",        disziplinen: "Alle Disziplinen",                 kontakt: "info@tsv-stuttgart-la.de",           lat: 48.768, lng: 9.162 },
+      { name: "TV Cannstatt Leichtathletik",       ort: "Stuttgart",        disziplinen: "Langlauf, Hürden, Weitsprung",     kontakt: "la@tv-cannstatt.de",                 lat: 48.802, lng: 9.227 },
+      { name: "LC Böblingen",                      ort: "Böblingen",        disziplinen: "Langlauf, Weitsprung, Hürden",     kontakt: "info@lc-boeblingen.de",              lat: 48.685, lng: 9.014 },
+      { name: "MTG Mannheim",                      ort: "Mannheim",         disziplinen: "Sprint, Stab, Weitsprung",         kontakt: "la@mtg-mannheim.de",                 lat: 49.488, lng: 8.467 },
+      { name: "LC Mannheim",                       ort: "Mannheim",         disziplinen: "Alle Disziplinen",                 kontakt: "info@lc-mannheim.de",                lat: 49.494, lng: 8.473 },
+      { name: "LC Karlsruhe",                      ort: "Karlsruhe",        disziplinen: "Langlauf, Hürden, Staffel",        kontakt: "info@lc-karlsruhe.de",               lat: 49.007, lng: 8.403 },
+      { name: "TV Karlsruhe Leichtathletik",       ort: "Karlsruhe",        disziplinen: "Sprint, Sprung, Mehrkampf",        kontakt: "la@tv-karlsruhe.de",                 lat: 49.013, lng: 8.389 },
+      { name: "LAC Freiburg",                      ort: "Freiburg",         disziplinen: "Alle Disziplinen",                 kontakt: "info@lac-freiburg.de",               lat: 47.995, lng: 7.842 },
+      { name: "TV Freiburg Leichtathletik",        ort: "Freiburg",         disziplinen: "Langlauf, Staffel, Weitsprung",    kontakt: "la@tv-freiburg.de",                  lat: 47.999, lng: 7.851 },
+      { name: "TSG Heidelberg Leichtathletik",     ort: "Heidelberg",       disziplinen: "Langlauf, Hochsprung, Hürden",     kontakt: "la@tsg-heidelberg.de",               lat: 49.398, lng: 8.672 },
+      { name: "SSV Ulm Leichtathletik",            ort: "Ulm",              disziplinen: "Alle Disziplinen",                 kontakt: "la@ssv-ulm.de",                      lat: 48.400, lng: 9.987 },
+      { name: "LC Heilbronn",                      ort: "Heilbronn",        disziplinen: "Sprint, Langlauf, Mehrkampf",      kontakt: "info@lc-heilbronn.de",               lat: 49.140, lng: 9.220 },
+      { name: "TV Pforzheim Leichtathletik",       ort: "Pforzheim",        disziplinen: "Alle Disziplinen",                 kontakt: "la@tv-pforzheim.de",                 lat: 48.894, lng: 8.705 },
+      { name: "LC Reutlingen",                     ort: "Reutlingen",       disziplinen: "Sprint, Sprung, Staffel",          kontakt: "info@lc-reutlingen.de",              lat: 48.491, lng: 9.205 },
+      { name: "TV Konstanz Leichtathletik",        ort: "Konstanz",         disziplinen: "Langlauf, Hürden, Weitsprung",     kontakt: "la@tv-konstanz.de",                  lat: 47.662, lng: 9.175 },
+      { name: "LC Tübingen",                       ort: "Tübingen",         disziplinen: "Alle Disziplinen",                 kontakt: "info@lc-tuebingen.de",               lat: 48.520, lng: 9.057 },
+      { name: "SV Fellbach Leichtathletik",        ort: "Fellbach",         disziplinen: "Sprint, Staffel, Hochsprung",      kontakt: "la@sv-fellbach.de",                  lat: 48.814, lng: 9.276 },
+      // ── HESSEN ──
+      { name: "LG Eintracht Frankfurt",            ort: "Frankfurt",        disziplinen: "Sprint, Langlauf, Staffel",        kontakt: "la@eintracht.de",                    lat: 50.110, lng: 8.682 },
+      { name: "TV Eschborn Leichtathletik",        ort: "Eschborn",         disziplinen: "Alle Disziplinen",                 kontakt: "info@tv-eschborn-la.de",             lat: 50.145, lng: 8.570 },
+      { name: "TV Wiesbaden Leichtathletik",       ort: "Wiesbaden",        disziplinen: "Sprint, Sprung, Mehrkampf",        kontakt: "la@tv-wiesbaden.de",                 lat: 50.078, lng: 8.239 },
+      { name: "KSV Hessen Kassel",                 ort: "Kassel",           disziplinen: "Alle Disziplinen",                 kontakt: "info@ksv-kassel-la.de",              lat: 51.312, lng: 9.495 },
+      { name: "LC Kassel",                         ort: "Kassel",           disziplinen: "Langlauf, Staffel, Hürden",        kontakt: "info@lc-kassel.de",                  lat: 51.321, lng: 9.502 },
+      { name: "LC Darmstadt",                      ort: "Darmstadt",        disziplinen: "Sprint, Langlauf, Staffel",        kontakt: "info@lc-darmstadt.de",               lat: 49.872, lng: 8.651 },
+      { name: "TV Offenbach Leichtathletik",       ort: "Offenbach",        disziplinen: "Sprint, Sprung, Mehrkampf",        kontakt: "la@tv-offenbach.de",                 lat: 50.095, lng: 8.763 },
+      { name: "TV Hanau Leichtathletik",           ort: "Hanau",            disziplinen: "Alle Disziplinen",                 kontakt: "la@tv-hanau.de",                     lat: 50.134, lng: 8.916 },
+      { name: "LC Gießen",                         ort: "Gießen",           disziplinen: "Langlauf, Hürden, Weitsprung",     kontakt: "info@lc-giessen.de",                 lat: 50.584, lng: 8.678 },
+      { name: "TV Fulda Leichtathletik",           ort: "Fulda",            disziplinen: "Sprint, Staffel, Sprung",          kontakt: "la@tv-fulda.de",                     lat: 50.556, lng: 9.676 },
+      { name: "LC Marburg",                        ort: "Marburg",          disziplinen: "Alle Disziplinen",                 kontakt: "info@lc-marburg.de",                 lat: 50.809, lng: 8.771 },
+      // ── NIEDERSACHSEN ──
+      { name: "Hannover Athletics",                ort: "Hannover",         disziplinen: "Alle Disziplinen",                 kontakt: "info@hannover-athletics.de",         lat: 52.375, lng: 9.735 },
+      { name: "LG Hannover",                       ort: "Hannover",         disziplinen: "Langlauf, Marathon, Hürden",       kontakt: "info@lg-hannover.de",                lat: 52.390, lng: 9.752 },
+      { name: "MTV Braunschweig Leichtathletik",   ort: "Braunschweig",     disziplinen: "Sprint, Sprung, Mehrkampf",        kontakt: "la@mtv-bs.de",                       lat: 52.269, lng: 10.523 },
+      { name: "LC Osnabrück",                      ort: "Osnabrück",        disziplinen: "Alle Disziplinen",                 kontakt: "info@lc-osnabrueck.de",              lat: 52.279, lng: 8.047 },
+      { name: "VfL Wolfsburg Leichtathletik",      ort: "Wolfsburg",        disziplinen: "Sprint, Langlauf, Staffel",        kontakt: "la@vfl-wolfsburg.de",                lat: 52.422, lng: 10.787 },
+      { name: "TV Göttingen Leichtathletik",       ort: "Göttingen",        disziplinen: "Langlauf, Hürden, Weitsprung",     kontakt: "la@tv-goettingen.de",                lat: 51.536, lng: 9.926 },
+      { name: "LC Oldenburg",                      ort: "Oldenburg",        disziplinen: "Alle Disziplinen",                 kontakt: "info@lc-oldenburg.de",               lat: 53.143, lng: 8.214 },
+      { name: "TV Hildesheim Leichtathletik",      ort: "Hildesheim",       disziplinen: "Sprint, Sprung, Mehrkampf",        kontakt: "la@tv-hildesheim.de",                lat: 52.150, lng: 9.957 },
+      { name: "LC Salzgitter",                     ort: "Salzgitter",       disziplinen: "Langlauf, Staffel, Wurf",          kontakt: "info@lc-salzgitter.de",              lat: 52.150, lng: 10.370 },
+      { name: "TV Lüneburg Leichtathletik",        ort: "Lüneburg",         disziplinen: "Alle Disziplinen",                 kontakt: "la@tv-lueneburg.de",                 lat: 53.248, lng: 10.414 },
+      { name: "LC Wilhelmshaven",                  ort: "Wilhelmshaven",    disziplinen: "Sprint, Langlauf, Staffel",        kontakt: "info@lc-whv.de",                     lat: 53.529, lng: 8.107 },
+      // ── BREMEN ──
+      { name: "LG Bremen",                         ort: "Bremen",           disziplinen: "Langlauf, Sprint, Staffel",        kontakt: "info@lg-bremen.de",                  lat: 53.079, lng: 8.801 },
+      { name: "TV Bremen Leichtathletik",          ort: "Bremen",           disziplinen: "Alle Disziplinen",                 kontakt: "la@tv-bremen.de",                    lat: 53.089, lng: 8.798 },
+      { name: "SC Borgfeld Bremen",                ort: "Bremen",           disziplinen: "Sprint, Sprung, Mehrkampf",        kontakt: "info@sc-borgfeld.de",                lat: 53.116, lng: 8.871 },
+      // ── SCHLESWIG-HOLSTEIN ──
+      { name: "TSV Kiel Leichtathletik",           ort: "Kiel",             disziplinen: "Sprint, Langlauf, Sprung",         kontakt: "la@tsv-kiel.de",                     lat: 54.323, lng: 10.122 },
+      { name: "VfR Kiel Leichtathletik",           ort: "Kiel",             disziplinen: "Alle Disziplinen",                 kontakt: "la@vfr-kiel.de",                     lat: 54.311, lng: 10.134 },
+      { name: "VfL Lübeck Leichtathletik",         ort: "Lübeck",           disziplinen: "Alle Disziplinen",                 kontakt: "la@vfl-luebeck.de",                  lat: 53.869, lng: 10.686 },
+      { name: "TV Flensburg Leichtathletik",       ort: "Flensburg",        disziplinen: "Sprint, Langlauf, Staffel",        kontakt: "la@tv-flensburg.de",                 lat: 54.791, lng: 9.432 },
+      { name: "TSV Neumünster Leichtathletik",     ort: "Neumünster",       disziplinen: "Sprint, Sprung, Mehrkampf",        kontakt: "la@tsv-nms.de",                      lat: 54.073, lng: 9.985 },
+      // ── MECKLENBURG-VORPOMMERN ──
+      { name: "LC Rostock",                        ort: "Rostock",          disziplinen: "Langlauf, Marathon, Hürden",       kontakt: "info@lc-rostock.de",                 lat: 54.092, lng: 12.099 },
+      { name: "TSV Rostock Leichtathletik",        ort: "Rostock",          disziplinen: "Sprint, Sprung, Staffel",          kontakt: "la@tsv-rostock.de",                  lat: 54.083, lng: 12.141 },
+      { name: "SC Schwerin Leichtathletik",        ort: "Schwerin",         disziplinen: "Alle Disziplinen",                 kontakt: "la@sc-schwerin.de",                  lat: 53.635, lng: 11.401 },
+      { name: "LC Stralsund",                      ort: "Stralsund",        disziplinen: "Sprint, Langlauf, Mehrkampf",      kontakt: "info@lc-stralsund.de",               lat: 54.309, lng: 13.092 },
+      { name: "SV Greifswald Leichtathletik",      ort: "Greifswald",       disziplinen: "Langlauf, Staffel, Sprung",        kontakt: "la@sv-greifswald.de",                lat: 54.093, lng: 13.387 },
+      // ── SACHSEN ──
+      { name: "SC DHfK Leipzig",                   ort: "Leipzig",          disziplinen: "Alle Disziplinen",                 kontakt: "info@dhfk-la.de",                    lat: 51.340, lng: 12.375 },
+      { name: "LG Leipzig Ost",                    ort: "Leipzig",          disziplinen: "Sprint, Langlauf, Staffel",        kontakt: "info@lg-leipzig-ost.de",             lat: 51.356, lng: 12.430 },
+      { name: "LC Leipzig",                        ort: "Leipzig",          disziplinen: "Langlauf, Hürden, Weitsprung",     kontakt: "info@lc-leipzig.de",                 lat: 51.348, lng: 12.386 },
+      { name: "LC Dresden",                        ort: "Dresden",          disziplinen: "Langlauf, Hochsprung, Diskus",     kontakt: "info@lc-dresden.de",                 lat: 51.050, lng: 13.737 },
+      { name: "TSV Dresden Leichtathletik",        ort: "Dresden",          disziplinen: "Sprint, Sprung, Wurf",             kontakt: "la@tsv-dresden.de",                  lat: 51.065, lng: 13.782 },
+      { name: "LC Chemnitz",                       ort: "Chemnitz",         disziplinen: "Alle Disziplinen",                 kontakt: "info@lc-chemnitz.de",                lat: 50.832, lng: 12.924 },
+      { name: "VSG Altglienicke Leichtathletik",   ort: "Zwickau",          disziplinen: "Sprint, Staffel, Weitsprung",      kontakt: "la@vsg-zwickau.de",                  lat: 50.720, lng: 12.498 },
+      // ── SACHSEN-ANHALT ──
+      { name: "SC Magdeburg Leichtathletik",       ort: "Magdeburg",        disziplinen: "Sprint, Sprung, Wurf",             kontakt: "la@scm.de",                          lat: 52.131, lng: 11.628 },
+      { name: "LC Magdeburg",                      ort: "Magdeburg",        disziplinen: "Alle Disziplinen",                 kontakt: "info@lc-magdeburg.de",               lat: 52.120, lng: 11.618 },
+      { name: "HFC Leichtathletik Halle",          ort: "Halle",            disziplinen: "Langlauf, Mehrkampf, Staffel",     kontakt: "info@hfc-la.de",                     lat: 51.483, lng: 11.969 },
+      { name: "LC Halle",                          ort: "Halle",            disziplinen: "Sprint, Sprung, Staffel",          kontakt: "info@lc-halle.de",                   lat: 51.494, lng: 11.984 },
+      { name: "LC Dessau",                         ort: "Dessau",           disziplinen: "Alle Disziplinen",                 kontakt: "info@lc-dessau.de",                  lat: 51.836, lng: 12.244 },
+      // ── THÜRINGEN ──
+      { name: "LAC Erfurt",                        ort: "Erfurt",           disziplinen: "Alle Disziplinen",                 kontakt: "info@lac-erfurt.de",                 lat: 51.021, lng: 11.032 },
+      { name: "LC Jena",                           ort: "Jena",             disziplinen: "Sprint, Langlauf, Staffel",        kontakt: "info@lc-jena.de",                    lat: 50.927, lng: 11.586 },
+      { name: "TV Gera Leichtathletik",            ort: "Gera",             disziplinen: "Alle Disziplinen",                 kontakt: "la@tv-gera.de",                      lat: 50.880, lng: 12.081 },
+      { name: "SV Weimar Leichtathletik",          ort: "Weimar",           disziplinen: "Sprint, Sprung, Mehrkampf",        kontakt: "la@sv-weimar.de",                    lat: 50.980, lng: 11.329 },
+      { name: "LC Gotha",                          ort: "Gotha",            disziplinen: "Langlauf, Staffel, Weitsprung",    kontakt: "info@lc-gotha.de",                   lat: 50.948, lng: 10.702 },
+      // ── RHEINLAND-PFALZ ──
+      { name: "LC Mainz",                          ort: "Mainz",            disziplinen: "Langlauf, Hürden, Hochsprung",     kontakt: "info@lc-mainz.de",                   lat: 49.998, lng: 8.271 },
+      { name: "TuS Mainz-Mombach",                 ort: "Mainz",            disziplinen: "Sprint, Staffel, Mehrkampf",       kontakt: "info@tus-mombach.de",                lat: 50.010, lng: 8.248 },
+      { name: "LC Koblenz",                        ort: "Koblenz",          disziplinen: "Alle Disziplinen",                 kontakt: "info@lc-koblenz.de",                 lat: 50.357, lng: 7.590 },
+      { name: "LG Trier",                          ort: "Trier",            disziplinen: "Langlauf, Sprint, Hürden",         kontakt: "info@lg-trier.de",                   lat: 49.749, lng: 6.637 },
+      { name: "TSV Kaiserslautern Leichtathletik", ort: "Kaiserslautern",   disziplinen: "Sprint, Sprung, Mehrkampf",        kontakt: "la@tsv-kl.de",                       lat: 49.444, lng: 7.769 },
+      { name: "TV Ludwigshafen Leichtathletik",    ort: "Ludwigshafen",     disziplinen: "Alle Disziplinen",                 kontakt: "la@tv-lu.de",                        lat: 49.481, lng: 8.444 },
+      // ── SAARLAND ──
+      { name: "LC Saarbrücken",                    ort: "Saarbrücken",      disziplinen: "Alle Disziplinen",                 kontakt: "info@lc-saarbruecken.de",            lat: 49.233, lng: 6.996 },
+      { name: "TV Saarbrücken Leichtathletik",     ort: "Saarbrücken",      disziplinen: "Sprint, Sprung, Staffel",          kontakt: "la@tv-sb.de",                        lat: 49.241, lng: 7.003 },
+      { name: "LC Saarlouis",                      ort: "Saarlouis",        disziplinen: "Langlauf, Hürden, Mehrkampf",      kontakt: "info@lc-saarlouis.de",               lat: 49.313, lng: 6.752 },
+      // ── BRANDENBURG ──
+      { name: "LC Potsdam",                        ort: "Potsdam",          disziplinen: "Alle Disziplinen",                 kontakt: "info@lc-potsdam.de",                 lat: 52.396, lng: 13.058 },
+      { name: "SV Cottbus Leichtathletik",         ort: "Cottbus",          disziplinen: "Sprint, Langlauf, Staffel",        kontakt: "la@sv-cottbus.de",                   lat: 51.756, lng: 14.332 },
+      { name: "LC Brandenburg",                   ort: "Brandenburg",      disziplinen: "Alle Disziplinen",                 kontakt: "info@lc-brandenburg.de",             lat: 52.412, lng: 12.531 },
+      { name: "TV Frankfurt (Oder)",               ort: "Frankfurt (Oder)", disziplinen: "Sprint, Sprung, Mehrkampf",        kontakt: "la@tv-ffo.de",                       lat: 52.351, lng: 14.550 },
+    ];
+
+    // Koordinaten für alle PLZ-Regionen (erste 2 Stellen)
+    const plzKoordinaten = {
+      "01": [51.05, 13.74], "02": [51.10, 14.98], "03": [51.76, 14.33], "04": [51.34, 12.38],
+      "06": [51.48, 11.97], "07": [50.93, 11.59], "08": [50.63, 12.50], "09": [50.83, 12.92],
+      "10": [52.52, 13.40], "12": [52.46, 13.44], "13": [52.57, 13.35], "14": [52.40, 13.05],
+      "15": [52.13, 14.00], "16": [52.80, 13.50], "17": [53.60, 13.00], "18": [54.09, 12.14],
+      "19": [53.63, 11.41], "20": [53.55, 10.00], "21": [53.47, 10.22], "22": [53.60, 9.97],
+      "23": [53.87, 10.68], "24": [54.32, 10.13], "25": [53.93, 9.53],  "26": [53.14, 8.21],
+      "27": [53.07, 8.80],  "28": [53.08, 8.80],  "29": [52.65, 9.85],  "30": [52.37, 9.73],
+      "31": [52.10, 9.36],  "32": [51.99, 8.88],  "33": [51.72, 8.75],  "34": [51.31, 9.50],
+      "35": [50.59, 8.68],  "36": [50.56, 9.68],  "37": [51.54, 9.93],  "38": [52.27, 10.53],
+      "39": [52.13, 11.63], "40": [51.22, 6.78],  "41": [51.19, 6.44],  "42": [51.27, 7.18],
+      "44": [51.51, 7.46],  "45": [51.45, 7.01],  "46": [51.67, 6.62],  "47": [51.33, 6.57],
+      "48": [51.96, 7.63],  "49": [52.27, 8.05],  "50": [50.93, 6.96],  "51": [51.00, 7.30],
+      "52": [50.78, 6.09],  "53": [50.74, 7.10],  "54": [49.75, 6.64],  "55": [49.99, 8.27],
+      "56": [50.36, 7.59],  "57": [50.97, 8.02],  "58": [51.37, 7.46],  "59": [51.52, 7.93],
+      "60": [50.11, 8.68],  "61": [50.23, 8.62],  "63": [50.00, 8.97],  "64": [49.87, 8.65],
+      "65": [50.08, 8.24],  "66": [49.23, 7.00],  "67": [49.44, 8.16],  "68": [49.49, 8.47],
+      "69": [49.40, 8.69],  "70": [48.78, 9.18],  "71": [48.90, 9.19],  "72": [48.50, 9.21],
+      "73": [48.78, 9.83],  "74": [49.12, 9.21],  "75": [48.89, 8.68],  "76": [49.01, 8.40],
+      "77": [48.47, 7.95],  "78": [47.96, 8.47],  "79": [47.99, 7.84],  "80": [48.14, 11.58],
+      "81": [48.12, 11.61], "82": [47.97, 11.34], "83": [47.87, 12.10], "84": [48.57, 12.96],
+      "85": [48.24, 11.80], "86": [48.37, 10.89], "87": [47.72, 10.31], "88": [47.77, 9.61],
+      "89": [48.40, 9.98],  "90": [49.45, 11.08], "91": [49.30, 10.59], "92": [49.68, 12.15],
+      "93": [49.02, 12.10], "94": [48.57, 13.43], "95": [50.00, 11.58], "96": [49.90, 10.91],
+      "97": [49.80, 9.94],  "98": [50.69, 10.93], "99": [51.02, 11.03],
+    };
+
+    function entfernungKm(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLng = (lng2 - lng1) * Math.PI / 180;
+      const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLng/2) * Math.sin(dLng/2);
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)));
+    }
+
+    function vereinSuchen() {
+      const plz = document.getElementById('plz-input').value.trim();
+      const radius = parseInt(document.getElementById('radius-slider').value);
+      const fehler = document.getElementById('plz-fehler');
+      const ergebnisse = document.getElementById('verein-ergebnisse');
+
+      if (!/^\d{5}$/.test(plz)) {
+        fehler.style.display = 'block';
+        ergebnisse.innerHTML = '';
+        return;
+      }
+      fehler.style.display = 'none';
+
+      const koord = plzKoordinaten[plz.substring(0, 2)] || plzKoordinaten[plz.substring(0, 1) + "0"];
+
+      if (!koord) {
+        ergebnisse.innerHTML = '<p style="color:#aaa; margin-top:20px;">😕 PLZ nicht gefunden. Versuche eine andere!</p>';
+        return;
+      }
+
+      const mitEntfernung = vereine.map(v => ({
+        ...v,
+        km: entfernungKm(koord[0], koord[1], v.lat, v.lng)
+      })).filter(v => v.km <= radius).sort((a, b) => a.km - b.km);
+
+      if (mitEntfernung.length === 0) {
+        ergebnisse.innerHTML = `<p style="color:#aaa; margin-top:20px;">😕 Keine Vereine im Umkreis von ${radius} km. Erhöhe den Radius!</p>`;
+        return;
+      }
+
+      ergebnisse.innerHTML = '<div class="verein-liste">' + mitEntfernung.map(v => `
+        <div class="verein-karte">
+          <div class="verein-name">🏃 ${v.name}</div>
+          <div class="verein-info">📍 ${v.ort}</div>
+          <div class="verein-info">🗺️ ca. ${v.km} km entfernt</div>
+          <div class="verein-info">🏅 ${v.disziplinen}</div>
+          <a class="kontakt-btn" href="mailto:${v.kontakt}?subject=Probetraining&body=Hallo,%0A%0Aich%20möchte%20gerne%20zum%20Probetraining%20kommen.%0A%0AViele%20Grüße">✉️ Probetraining anfragen</a>
+        </div>
+      `).join('') + '</div>';
+    }
+  </script>
+
+</body>
+</html>

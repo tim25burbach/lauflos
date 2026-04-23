@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100m Sprint – Lauf los!</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .game-wrap {
+      max-width: 680px; margin: 0 auto;
+      padding: 24px 14px 70px; text-align: center;
+    }
+    .game-title { font-size: 2em; font-weight: bold; color: #f5a623; margin-bottom: 8px; }
+    .game-sub   { color: #aaa; margin-bottom: 24px; font-size: 0.97em; line-height: 1.6; }
+
+    /* INTRO */
+    .intro-regeln { display:flex; flex-direction:column; gap:9px; margin:18px auto; max-width:420px; text-align:left; }
+    .intro-regel  { background:rgba(255,255,255,0.05); border-radius:10px; padding:10px 14px; color:#ccc; font-size:0.88em; display:flex; gap:10px; align-items:center; }
+    .start-btn    { background:#f5a623; color:#000; border:none; padding:14px 44px; border-radius:40px; font-size:1.15em; font-weight:bold; cursor:pointer; transition:transform .2s,box-shadow .2s; }
+    .start-btn:hover { transform:scale(1.05); box-shadow:0 0 22px rgba(245,166,35,.5); }
+
+    /* COUNTDOWN */
+    #screen-countdown { display:none; padding-top:50px; }
+    .cd-zahl { font-size:6em; font-weight:bold; color:#f5a623; animation:popIn .5s ease; }
+    @keyframes popIn { 0%{transform:scale(1.7);opacity:0} 60%{transform:scale(.95)} 100%{transform:scale(1);opacity:1} }
+
+    /* RENNEN */
+    #screen-rennen { display:none; }
+
+    #renn-canvas {
+      width: 100%; display: block;
+      border-radius: 14px;
+      border: 2px solid rgba(255,255,255,0.1);
+      background: #0a0a1a;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .hud-row {
+      display:flex; justify-content:space-between; align-items:center;
+      margin-bottom:8px; flex-wrap:wrap; gap:6px;
+    }
+    .hud-label { font-size:.95em; font-weight:bold; color:#f0f0f0; }
+    .hud-pill  { background:rgba(39,174,96,.15); border:1px solid rgba(39,174,96,.4); border-radius:20px; padding:4px 13px; font-size:.85em; color:#2ecc71; }
+    .hud-platz { background:rgba(245,166,35,.12); border:1px solid rgba(245,166,35,.3); border-radius:20px; padding:4px 13px; font-size:.85em; color:#f5a623; }
+
+    .speed-wrap { margin:8px auto 10px; max-width:420px; }
+    .speed-row  { display:flex; justify-content:space-between; font-size:.72em; color:#555; margin-bottom:4px; }
+    .speed-track { background:rgba(255,255,255,.07); border-radius:20px; height:6px; overflow:hidden; }
+    .speed-bar   { height:100%; border-radius:20px; background:linear-gradient(90deg,#27ae60,#f5a623,#e74c3c); transition:width .1s ease; width:0%; }
+
+    .tipp-btn {
+      background:#f5a623; color:#000; border:none;
+      padding:20px 0; border-radius:14px; font-size:1.35em;
+      font-weight:bold; cursor:pointer; width:100%; max-width:420px;
+      user-select:none; -webkit-user-select:none; touch-action:manipulation;
+      transition:transform .05s;
+    }
+    .tipp-btn:active { transform:scale(.96); }
+    .tipp-btn:disabled { background:#444; color:#666; cursor:default; }
+    .taste-hint { color:#555; font-size:.75em; margin-top:6px; }
+
+    /* ERGEBNIS */
+    #screen-result { display:none; }
+    .r-top   { font-size:3em; margin-bottom:6px; }
+    .r-platz { font-size:1.7em; font-weight:bold; margin-bottom:6px; }
+    .r-platz.gold   { color:#f5a623; } .r-platz.silber { color:#bbb; }
+    .r-platz.bronze { color:#cd7f32; } .r-platz.rest   { color:#888; }
+    .r-note  { color:#aaa; margin-bottom:22px; font-size:.93em; line-height:1.6; }
+    .rank-liste { display:flex; flex-direction:column; gap:8px; margin:0 auto 24px; max-width:340px; text-align:left; }
+    .rank-row { display:flex; align-items:center; gap:11px; background:rgba(255,255,255,.04); border-radius:10px; padding:10px 15px; }
+    .rank-row.ich { background:rgba(245,166,35,.1); border:1px solid rgba(245,166,35,.25); }
+    .rank-icon { font-size:1.15em; min-width:22px; }
+    .rank-name { flex:1; font-size:.88em; }
+    .rank-zeit { font-size:.82em; color:#f5a623; font-weight:bold; }
+    .neu-btn { background:#f5a623; color:#000; border:none; padding:13px 38px; border-radius:40px; font-size:1.05em; font-weight:bold; cursor:pointer; transition:transform .2s,box-shadow .2s; }
+    .neu-btn:hover { transform:scale(1.05); box-shadow:0 0 18px rgba(245,166,35,.4); }
+    .zurueck-link { display:inline-block; margin-top:13px; color:#888; text-decoration:none; font-size:.83em; }
+    .zurueck-link:hover { color:#f5a623; }
+
+    @media (max-width:480px) {
+      .tipp-btn { font-size:1.1em; padding:16px 0; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">🏃 Lauf los!</div>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+  <ul class="nav-menu" id="nav-menu">
+    <li><a href="index.html" onclick="closeMenu()">← Hauptseite</a></li>
+  </ul>
+</nav>
+
+<div class="game-wrap">
+
+  <!-- INTRO -->
+  <div id="screen-intro">
+    <div class="game-title">🏟️ 100m Sprint</div>
+    <p class="game-sub">Tippe so schnell du kannst und renne in der Ich-Perspektive über die Bahn!</p>
+    <div class="intro-regeln">
+      <div class="intro-regel"><span>👆</span><span><strong>Tippe schnell</strong> – je mehr Tipps, desto schneller läufst du</span></div>
+      <div class="intro-regel"><span>👁️</span><span>Du siehst die Bahn direkt vor dir aus der <strong>Ego-Perspektive</strong></span></div>
+      <div class="intro-regel"><span>🏁</span><span>Wer zuerst die <strong>Ziellinie</strong> überquert, gewinnt!</span></div>
+    </div>
+    <button class="start-btn" onclick="startCountdown()">▶ Rennen starten</button><br>
+    <a href="index.html" class="zurueck-link">← Zurück</a>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <div id="screen-countdown">
+    <div style="margin-top:40px">
+      <div style="color:#aaa;margin-bottom:14px;font-size:1.05em">Auf die Plätze…</div>
+      <div class="cd-zahl" id="cd-zahl">3</div>
+    </div>
+  </div>
+
+  <!-- RENNEN -->
+  <div id="screen-rennen">
+    <div class="hud-row">
+      <div class="hud-label">🏟️ 100m Sprint</div>
+      <div class="hud-platz" id="hud-platz">Platz –</div>
+      <div class="hud-pill">⚡ <span id="hud-speed">0</span> T/Sek</div>
+    </div>
+    <canvas id="renn-canvas" height="260" onclick="tipp()"></canvas>
+    <div class="speed-wrap">
+      <div class="speed-row"><span>Langsam</span><span>Schnell</span><span>🔥 Ultra</span></div>
+      <div class="speed-track"><div class="speed-bar" id="speed-bar"></div></div>
+    </div>
+    <button class="tipp-btn" id="tipp-btn" onclick="tipp()">👟 TIPPEN!</button>
+    <div class="taste-hint">oder Leertaste / Pfeiltasten drücken</div>
+  </div>
+
+  <!-- ERGEBNIS -->
+  <div id="screen-result">
+    <div class="r-top"   id="r-emoji"></div>
+    <div class="r-platz" id="r-platz"></div>
+    <div class="r-note"  id="r-note"></div>
+    <div class="rank-liste" id="r-liste"></div>
+    <button class="neu-btn" onclick="resetGame()">🔄 Nochmal!</button><br>
+    <a href="index.html" class="zurueck-link">← Zurück zur Hauptseite</a>
+  </div>
+
+</div>
+
+<script>
+// ══════════════════════════════════════════
+//  KONSTANTEN
+// ══════════════════════════════════════════
+const RACE      = 100;    // Renndistanz (logisch)
+const TAP_ADV   = 1.5;    // Fortschritt pro Tipp
+const MAX_TPS   = 15;     // Tipps/Sek für vollen Speed-Meter
+
+// Kamera (Welt-Koordinaten)
+const CAM_H     = 1.6;    // Kamerahöhe über Boden
+const FOCAL_FACTOR = 0.55; // FOCAL = canvas.width * FOCAL_FACTOR
+
+// Bahnen: 4 Bahnen, Breite je 2 Einheiten
+// Begrenzungen: x = -4 bis +4
+// Bahnmittelpunkte: -3, -1, +1, +3
+// Spieler in Bahn 2: cam_x = -1
+const CAM_X     = -1;
+const LANE_DIV  = [-4, -2, 0, 2, 4]; // Bahnbegrenzungen
+const LANE_CX   = [-3, -1, 1, 3];    // Bahnmittelpunkte
+
+const GEGNER_DEF = [
+  { id: 0, name: 'Max',       farbe: '#3498db', lane: 0, spd: 5.5  },
+  { id: 1, name: 'Leon',      farbe: '#9b59b6', lane: 2, spd: 8.0  },
+  { id: 2, name: 'Türbo-Tim', farbe: '#e74c3c', lane: 3, spd: 11.0 },
+];
+// Spieler in Bahn 1 (idx 1): LANE_CX[1] = -1 = CAM_X ✓
+
+// ══════════════════════════════════════════
+//  ZUSTAND
+// ══════════════════════════════════════════
+let S;
+function initS() {
+  S = {
+    phase:       'intro',
+    playerPos:   0,
+    gPos:        [0, 0, 0],
+    taps:        [],
+    startTime:   null,
+    finishOrder: [],
+    animId:      null,
+    lastFrame:   null,
+  };
+}
+initS();
+
+// ══════════════════════════════════════════
+//  CANVAS
+// ══════════════════════════════════════════
+let canvas, ctx;
+
+function initCanvas() {
+  canvas = document.getElementById('renn-canvas');
+  ctx    = canvas.getContext('2d');
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+}
+
+function resizeCanvas() {
+  if (!canvas) return;
+  const w = canvas.parentElement.clientWidth - 4;
+  canvas.width  = Math.min(w, 660);
+  canvas.height = Math.round(canvas.width * 0.42);
+}
+
+// ══════════════════════════════════════════
+//  PROJEKTION
+// ══════════════════════════════════════════
+function proj(wx, wy, wz_rel) {
+  if (wz_rel <= 0.05) return null;
+  const W = canvas.width, H = canvas.height;
+  const f = W * FOCAL_FACTOR;
+  const vpy = H * 0.40;
+  return {
+    x: W / 2 + (wx - CAM_X) / wz_rel * f,
+    y: vpy + (CAM_H - wy) / wz_rel * f,
+    s: f / wz_rel,  // scale
+  };
+}
+
+// ══════════════════════════════════════════
+//  ZEICHNEN
+// ══════════════════════════════════════════
+function draw() {
+  if (!canvas) return;
+  const W = canvas.width, H = canvas.height;
+  const f   = W * FOCAL_FACTOR;
+  const VPX = W / 2;
+  const VPY = H * 0.40;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // ── HIMMEL ──
+  const skyG = ctx.createLinearGradient(0, 0, 0, VPY);
+  skyG.addColorStop(0, '#06061a');
+  skyG.addColorStop(1, '#1a1030');
+  ctx.fillStyle = skyG;
+  ctx.fillRect(0, 0, W, VPY);
+
+  // Stadionstimmung – Lichtpunkte
+  ctx.save();
+  for (let i = 0; i < 8; i++) {
+    const lx = W * (0.05 + i * 0.13);
+    const ly = VPY * 0.15;
+    const grad = ctx.createRadialGradient(lx, ly, 0, lx, ly, 30);
+    grad.addColorStop(0, 'rgba(255,240,180,0.25)');
+    grad.addColorStop(1, 'rgba(255,240,180,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(lx - 30, ly - 30, 60, 60);
+  }
+  ctx.restore();
+
+  // Tribünensilhouette
+  ctx.fillStyle = 'rgba(255,255,255,0.05)';
+  for (let i = 0; i < 70; i++) {
+    const tx = (i * 29 + 5) % W;
+    const th = 5 + (i * 11) % 10;
+    ctx.fillRect(tx, VPY - th - 2, 10, th);
+  }
+
+  // Horizontlinie
+  ctx.strokeStyle = 'rgba(255,200,100,0.15)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, VPY); ctx.lineTo(W, VPY); ctx.stroke();
+
+  // ── BODEN AUSSERHALB ──
+  ctx.fillStyle = '#0d1a0d';
+  ctx.fillRect(0, VPY, W, H - VPY);
+
+  // Bahnaußenkanten auf Boden projizieren
+  // Bahnrand links x=-4, rechts x=+4 bei versch. Tiefen
+  const zValues = [0.3, 0.5, 0.8, 1.2, 1.8, 2.5, 3.5, 5, 7, 10, 15, 25, 50, 120];
+
+  // Bahn füllen: linke und rechte Kante
+  const leftPts  = zValues.map(z => ({ x: Math.max(-10, VPX + (-4 - CAM_X) / z * f), y: VPY + CAM_H / z * f }));
+  const rightPts = zValues.map(z => ({ x: Math.min(W + 10, VPX + (4 - CAM_X) / z * f),  y: VPY + CAM_H / z * f }));
+
+  // Bahnfläche
+  ctx.fillStyle = '#8B1818';
+  ctx.beginPath();
+  ctx.moveTo(leftPts[0].x, H + 10);
+  leftPts.forEach(p => ctx.lineTo(p.x, p.y));
+  ctx.lineTo(VPX, VPY);
+  rightPts.slice().reverse().forEach(p => ctx.lineTo(p.x, p.y));
+  ctx.lineTo(rightPts[0].x, H + 10);
+  ctx.closePath();
+  ctx.fill();
+
+  // ── BAHNMARKIERUNGEN ──
+  // Bahntrennlinien
+  LANE_DIV.forEach(lx => {
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+    ctx.lineWidth = (lx === -4 || lx === 4) ? 2.5 : 1.5;
+    ctx.beginPath();
+    ctx.moveTo(VPX + (lx - CAM_X) / zValues[0] * f, H + 10);
+    zValues.forEach(z => {
+      const sx = VPX + (lx - CAM_X) / z * f;
+      const sy = VPY + CAM_H / z * f;
+      ctx.lineTo(sx, sy);
+    });
+    ctx.lineTo(VPX, VPY);
+    ctx.stroke();
+  });
+
+  // Gestrichelte Bahnmittellinien
+  LANE_CX.forEach((lx, i) => {
+    if (i === 1) return; // Spielersbahn – keine Mittellinie
+    ctx.strokeStyle = 'rgba(255,255,100,0.25)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([6, 10]);
+    ctx.beginPath();
+    zValues.forEach((z, j) => {
+      const sx = VPX + (lx - CAM_X) / z * f;
+      const sy = VPY + CAM_H / z * f;
+      j === 0 ? ctx.moveTo(sx, H + 5) : ctx.lineTo(sx, sy);
+    });
+    ctx.stroke();
+    ctx.setLineDash([]);
+  });
+
+  // Eigene Spur (weiß gestrichelt)
+  ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([10, 12]);
+  ctx.beginPath();
+  zValues.forEach((z, j) => {
+    const sy = VPY + CAM_H / z * f;
+    j === 0 ? ctx.moveTo(VPX, H + 5) : ctx.lineTo(VPX, sy);
+  });
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // ── METERANGABEN ──
+  [25, 50, 75].forEach(pct => {
+    const wz = (RACE - S.playerPos) * (pct / 100) + (S.playerPos === 0 ? pct : 0);
+    const dz = (RACE * pct / 100) - S.playerPos;
+    if (dz <= 0.2) return;
+    const sy = VPY + CAM_H / dz * f;
+    if (sy > H || sy < VPY) return;
+    const lSx = VPX + (-4 - CAM_X) / dz * f;
+    const rSx = VPX + (4 - CAM_X) / dz * f;
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(lSx, sy); ctx.lineTo(rSx, sy); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.font = `${Math.max(8, 11 * (f / dz) / f * 15)}px sans-serif`;
+    ctx.fillText(pct + 'm', rSx + 3, sy);
+  });
+
+  // ── ZIELLINIE ──
+  const zielDz = RACE - S.playerPos;
+  if (zielDz > 0.1) {
+    const zy  = VPY + CAM_H / zielDz * f;
+    const zlx = VPX + (-4 - CAM_X) / zielDz * f;
+    const zrx = VPX + (4 - CAM_X)  / zielDz * f;
+    if (zy > VPY && zy < H) {
+      const stripeH = Math.max(2, (zrx - zlx) * 0.04);
+      const squares = 10;
+      const sqW = (zrx - zlx) / squares;
+      for (let i = 0; i < squares; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#000' : '#fff';
+        ctx.fillRect(zlx + i * sqW, zy - stripeH / 2, sqW + 1, stripeH);
+      }
+      // Glühen wenn nah
+      if (zielDz < 15) {
+        ctx.strokeStyle = `rgba(255,255,100,${Math.min(0.9, (15 - zielDz) / 15)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(zlx, zy); ctx.lineTo(zrx, zy); ctx.stroke();
+      }
+    }
+  }
+
+  // ── GEGNER ──
+  // Sortiere nach Tiefe (weiter weg zuerst, näher zuletzt)
+  const sichtbar = GEGNER_DEF.map((g, i) => ({
+    ...g, pos: S.gPos[i],
+    dz: S.gPos[i] - S.playerPos,
+  })).filter(g => g.dz > -5).sort((a, b) => b.dz - a.dz);
+
+  sichtbar.forEach(g => {
+    const dz = g.dz;
+    const laneX = LANE_CX[g.lane];
+    let p;
+
+    if (dz > 0.3) {
+      // Läufer vor dem Spieler
+      p = proj(laneX, 0, dz);
+    } else if (dz > -5) {
+      // Läufer hinter oder gleich auf – sehr groß, unten
+      const fakeDz = Math.max(0.15, Math.abs(dz) + 0.3);
+      p = proj(laneX, 0, fakeDz);
+      if (p) p.y = H + 10; // unten rausschieben (teilweise sichtbar)
+    }
+    if (!p) return;
+    if (p.x < -80 || p.x > W + 80) return;
+
+    const scale = Math.min(3, p.s / 60);
+    const bodyH = Math.max(6, 70 * scale);
+    const headR = Math.max(3, 12 * scale);
+    const bodyW = Math.max(3, 14 * scale);
+    const bx = p.x;
+    const by = Math.min(H + 30, p.y);
+
+    // Schatten
+    ctx.fillStyle = 'rgba(0,0,0,0.4)';
+    ctx.beginPath();
+    ctx.ellipse(bx, by, bodyW * 1.2, headR * 0.4, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Körper
+    ctx.fillStyle = g.farbe + 'dd';
+    ctx.fillRect(bx - bodyW / 2, by - bodyH, bodyW, bodyH * 0.65);
+
+    // Kopf
+    ctx.fillStyle = g.farbe;
+    ctx.beginPath();
+    ctx.arc(bx, by - bodyH - headR * 0.6, headR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Beine (animiert)
+    const legSwing = Math.sin(performance.now() / 150 + g.id) * 0.4;
+    ctx.strokeStyle = g.farbe + 'cc';
+    ctx.lineWidth = Math.max(1, bodyW * 0.35);
+    ctx.beginPath();
+    ctx.moveTo(bx - bodyW * 0.2, by - bodyH * 0.35);
+    ctx.lineTo(bx - bodyW * 0.3 + legSwing * bodyW, by);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(bx + bodyW * 0.2, by - bodyH * 0.35);
+    ctx.lineTo(bx + bodyW * 0.3 - legSwing * bodyW, by);
+    ctx.stroke();
+
+    // Name-Label (nur wenn nah)
+    if (scale > 0.4 && by < H - 10) {
+      ctx.fillStyle = 'rgba(0,0,0,0.6)';
+      ctx.fillRect(bx - 22, by - bodyH - headR * 2 - 16, 44, 14);
+      ctx.fillStyle = g.farbe;
+      ctx.font = `bold ${Math.max(8, 10 * scale)}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText(g.name, bx, by - bodyH - headR * 2 - 5);
+      ctx.textAlign = 'left';
+    }
+  });
+
+  // ── GESCHWINDIGKEITSLINIEN (wenn schnell) ──
+  const spd = S.taps.filter(t => performance.now() - t < 300).length;
+  if (spd > 2) {
+    ctx.strokeStyle = `rgba(255,255,255,${spd * 0.04})`;
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 5; i++) {
+      const lx = W * (0.1 + Math.random() * 0.8);
+      ctx.beginPath();
+      ctx.moveTo(lx, VPY + (H - VPY) * 0.2);
+      ctx.lineTo(VPX + (lx - VPX) * 0.1, VPY + 2);
+      ctx.stroke();
+    }
+  }
+
+  // ── FORTSCHRITTS-ANZEIGE ──
+  const barW = W * 0.55;
+  const barX = (W - barW) / 2;
+  const barY = H - 18;
+  ctx.fillStyle = 'rgba(0,0,0,0.5)';
+  ctx.fillRect(barX, barY, barW, 8);
+  ctx.fillStyle = '#27ae60';
+  ctx.fillRect(barX, barY, barW * S.playerPos / RACE, 8);
+
+  // Gegner auf Fortschrittsleiste
+  GEGNER_DEF.forEach((g, i) => {
+    const px = barX + barW * Math.min(1, S.gPos[i] / RACE);
+    ctx.fillStyle = g.farbe;
+    ctx.fillRect(px - 2, barY - 2, 4, 12);
+  });
+
+  // Spieler-Marker
+  const ppx = barX + barW * Math.min(1, S.playerPos / RACE);
+  ctx.fillStyle = '#27ae60';
+  ctx.beginPath();
+  ctx.arc(ppx, barY + 4, 6, 0, Math.PI * 2);
+  ctx.fill();
+
+  // % Text
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.font = '10px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(Math.round(S.playerPos) + 'm', ppx, barY - 4);
+  ctx.textAlign = 'left';
+}
+
+// ══════════════════════════════════════════
+//  GAME LOOP
+// ══════════════════════════════════════════
+function gameLoop(ts) {
+  if (!S.lastFrame) S.lastFrame = ts;
+  const dt = Math.min((ts - S.lastFrame) / 1000, 0.05);
+  S.lastFrame = ts;
+  if (S.phase !== 'running') return;
+
+  GEGNER_DEF.forEach((g, i) => {
+    if (S.gPos[i] < RACE) {
+      S.gPos[i] = Math.min(RACE, S.gPos[i] + g.spd * dt);
+      if (S.gPos[i] >= RACE && !S.finishOrder.find(f => f.name === g.name)) {
+        S.finishOrder.push({ name: g.name, time: +((ts - S.startTime) / 1000).toFixed(2), isPlayer: false, farbe: g.farbe });
+      }
+    }
+  });
+
+  // Speed HUD
+  const now = performance.now();
+  S.taps = S.taps.filter(t => now - t < 1000);
+  const spd = S.taps.length;
+  document.getElementById('hud-speed').textContent = spd;
+  document.getElementById('speed-bar').style.width = Math.min(100, spd / MAX_TPS * 100) + '%';
+
+  // Platz
+  const alle = [
+    { name: 'Du', pos: S.playerPos },
+    ...GEGNER_DEF.map((g, i) => ({ name: g.name, pos: S.gPos[i] })),
+  ].sort((a, b) => b.pos - a.pos);
+  const platz = alle.findIndex(a => a.name === 'Du') + 1;
+  const PLATZ_STR = ['1. 🥇', '2. 🥈', '3. 🥉', '4.'];
+  document.getElementById('hud-platz').textContent = 'Platz ' + PLATZ_STR[platz - 1];
+
+  draw();
+
+  if (S.playerPos >= RACE && S.gPos.every(p => p >= RACE)) {
+    zeigeErgebnis(ts);
+    return;
+  }
+  S.animId = requestAnimationFrame(gameLoop);
+}
+
+// ══════════════════════════════════════════
+//  TIPPEN
+// ══════════════════════════════════════════
+function tipp() {
+  if (S.phase !== 'running') return;
+  S.taps.push(performance.now());
+  S.playerPos = Math.min(RACE, S.playerPos + TAP_ADV);
+  if (S.playerPos >= RACE && !S.finishOrder.find(f => f.isPlayer)) {
+    S.finishOrder.push({ name: 'Du', time: +((performance.now() - S.startTime) / 1000).toFixed(2), isPlayer: true });
+  }
+}
+
+// ══════════════════════════════════════════
+//  COUNTDOWN
+// ══════════════════════════════════════════
+function startCountdown() {
+  document.getElementById('screen-intro').style.display = 'none';
+  document.getElementById('screen-countdown').style.display = 'block';
+  initCanvas();
+  let n = 3;
+  const el = document.getElementById('cd-zahl');
+  el.style.color = '#f5a623'; el.style.fontSize = '6em'; el.textContent = n;
+
+  const tick = () => {
+    n--;
+    el.style.animation = 'none'; void el.offsetWidth; el.style.animation = 'popIn .5s ease';
+    if (n > 0) { el.textContent = n; setTimeout(tick, 900); }
+    else {
+      el.textContent = 'LOS! 🏁'; el.style.color = '#27ae60'; el.style.fontSize = '3em';
+      setTimeout(startRennen, 700);
+    }
+  };
+  setTimeout(tick, 900);
+}
+
+// ══════════════════════════════════════════
+//  START
+// ══════════════════════════════════════════
+function startRennen() {
+  document.getElementById('screen-countdown').style.display = 'none';
+  document.getElementById('screen-rennen').style.display    = 'block';
+  document.getElementById('tipp-btn').disabled = false;
+  resizeCanvas();
+  S.phase = 'running'; S.startTime = performance.now(); S.lastFrame = null;
+  S.animId = requestAnimationFrame(gameLoop);
+}
+
+// ══════════════════════════════════════════
+//  ERGEBNIS
+// ══════════════════════════════════════════
+function zeigeErgebnis(ts) {
+  S.phase = 'done';
+  cancelAnimationFrame(S.animId);
+  document.getElementById('tipp-btn').disabled = true;
+  draw(); // letztes Frame zeichnen
+
+  const endT = +((ts - S.startTime) / 1000).toFixed(2);
+  if (!S.finishOrder.find(f => f.isPlayer))
+    S.finishOrder.push({ name: 'Du', time: endT, isPlayer: true });
+  GEGNER_DEF.forEach(g => {
+    if (!S.finishOrder.find(f => f.name === g.name))
+      S.finishOrder.push({ name: g.name, time: endT, isPlayer: false, farbe: g.farbe });
+  });
+  S.finishOrder.sort((a, b) => a.time - b.time);
+
+  const platz = S.finishOrder.findIndex(f => f.isPlayer) + 1;
+
+  setTimeout(() => {
+    document.getElementById('screen-rennen').style.display = 'none';
+    document.getElementById('screen-result').style.display = 'block';
+
+    const INFO = {
+      1: { e:'🥇', t:'1. Platz – Du gewinnst!', c:'gold',   n:'Wahnsinn! Du bist der schnellste Sprinter auf der Bahn! Die anderen hatten keine Chance gegen dein Tempo!' },
+      2: { e:'🥈', t:'2. Platz – Fast!',         c:'silber', n:'Silber! Du warst richtig schnell – noch etwas mehr Tempo und der Sieg ist deins beim nächsten Versuch!' },
+      3: { e:'🥉', t:'3. Platz – Gut!',           c:'bronze', n:'Bronze! Du hast immerhin einen Gegner hinter dir gelassen – weiter üben und du läufst bald ganz vorne!' },
+      4: { e:'4️⃣',  t:'4. Platz – Weiter so!',   c:'rest',   n:'Diesmal noch nicht gewonnen – aber jeder Weltrekordler hat mal klein angefangen! Tippe schneller und du gewinnst!' },
+    };
+    const inf = INFO[platz];
+    document.getElementById('r-emoji').textContent = inf.e;
+    document.getElementById('r-platz').textContent = inf.t;
+    document.getElementById('r-platz').className   = 'r-platz ' + inf.c;
+    document.getElementById('r-note').textContent  = inf.n;
+
+    const IC = ['🥇','🥈','🥉','4️⃣'];
+    document.getElementById('r-liste').innerHTML = S.finishOrder.map((f, i) => `
+      <div class="rank-row ${f.isPlayer ? 'ich' : ''}">
+        <span class="rank-icon">${IC[i]}</span>
+        <span class="rank-name">${f.isPlayer ? '<strong>Du</strong>' : f.name}</span>
+        <span class="rank-zeit">${f.time.toFixed(2)}s</span>
+      </div>`).join('');
+  }, 600);
+}
+
+// ══════════════════════════════════════════
+//  RESET
+// ══════════════════════════════════════════
+function resetGame() {
+  cancelAnimationFrame(S.animId);
+  initS();
+  document.getElementById('screen-result').style.display    = 'none';
+  document.getElementById('screen-rennen').style.display    = 'none';
+  document.getElementById('screen-countdown').style.display = 'none';
+  document.getElementById('screen-intro').style.display     = 'block';
+}
+
+document.addEventListener('keydown', e => {
+  if (['Space','ArrowLeft','ArrowRight'].includes(e.code)) {
+    e.preventDefault();
+    tipp();
+  }
+});
+
+function toggleMenu() { document.getElementById('nav-menu').classList.toggle('offen'); }
+function closeMenu()  { document.getElementById('nav-menu').classList.remove('offen'); }
+</script>
+</body>
+</html>

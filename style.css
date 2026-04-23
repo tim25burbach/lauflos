@@ -1,0 +1,1168 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #0d0d0d;
+  color: #f0f0f0;
+}
+
+/* NAV */
+nav {
+  background: rgba(0, 0, 0, 0.95);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  border-bottom: 2px solid #f5a623;
+}
+
+nav {
+  transition: transform 0.3s ease;
+}
+
+nav.versteckt {
+  transform: translateY(-100%);
+}
+
+/* LÄUFER */
+#laeufer {
+  display: none;
+  position: fixed;
+  top: 15px;
+  left: 20px;
+  font-size: 2em;
+  z-index: 200;
+  animation: laufen 0.6s steps(1) infinite;
+}
+
+#laeufer.sichtbar {
+  display: block;
+}
+
+@keyframes laufen {
+  0%  { content: "🏃"; transform: scaleX(1); }
+  50% { transform: scaleX(1) translateY(-3px); }
+}
+
+nav .logo {
+  font-size: 1.6em;
+  font-weight: bold;
+  color: #f5a623;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.95em;
+  transition: color 0.2s;
+}
+
+nav ul a:hover {
+  color: #f5a623;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  width: 100%;
+  max-height: 520px;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.45);
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero-funfact-icon {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.hero-funfact-text {
+  font-size: 1.4em;
+  color: #fff;
+  max-width: 650px;
+  margin: 0 auto 15px;
+  line-height: 1.6;
+  font-weight: bold;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+.hero-lauflos {
+  display: block;
+  font-size: 1em;
+  color: #f5a623;
+  margin-bottom: 25px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero-disziplinen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 25px;
+  max-width: 700px;
+}
+
+.hero-disziplinen span {
+  background: rgba(245, 166, 35, 0.2);
+  border: 1px solid rgba(245, 166, 35, 0.5);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 0.9em;
+  color: #f0f0f0;
+}
+
+.hero-btn {
+  background: #f5a623;
+  color: #000;
+  padding: 14px 35px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1em;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: inline-block;
+}
+
+.hero-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(245, 166, 35, 0.5);
+}
+
+
+/* SECTIONS */
+section {
+  padding: 70px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 2em;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-title span {
+  color: #f5a623;
+}
+
+.sub-title {
+  color: #f5a623;
+  margin-bottom: 15px;
+  font-size: 1.2em;
+}
+
+/* TABELLEN */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th {
+  background: rgba(245, 166, 35, 0.2);
+  padding: 14px 18px;
+  text-align: left;
+  color: #f5a623;
+  font-size: 0.9em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+td {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background: rgba(245, 166, 35, 0.06);
+}
+
+.rekord-wert {
+  color: #f5a623;
+  font-weight: bold;
+}
+
+.funfact {
+  margin-top: 20px;
+  margin-bottom: 40px;
+  background: rgba(245, 166, 35, 0.08);
+  border-left: 4px solid #f5a623;
+  border-radius: 0 10px 10px 0;
+  padding: 15px 20px;
+  font-size: 0.95em;
+  color: #ccc;
+  line-height: 1.7;
+}
+
+/* GALERIE */
+.galerie-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.galerie-karte {
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+.galerie-karte img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+  filter: brightness(0.75);
+}
+
+.galerie-karte:hover img {
+  transform: scale(1.05);
+  filter: brightness(0.9);
+}
+
+.galerie-karte span {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  color: white;
+  font-weight: bold;
+  font-size: 0.95em;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+}
+
+@media (max-width: 650px) {
+  .galerie-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* REGELN */
+.regeln-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.regel-karte {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.karte-img {
+  width: calc(100% + 50px);
+  margin: -25px -25px 20px -25px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 14px 14px 0 0;
+  display: block;
+  filter: brightness(0.8);
+}
+
+.regel-karte h3 {
+  font-size: 1.2em;
+  color: #f5a623;
+  margin-bottom: 15px;
+}
+
+.regel-karte ul {
+  list-style: none;
+  line-height: 2.1;
+  color: #ccc;
+}
+
+.regel-karte ul li::before {
+  content: "✅ ";
+}
+
+/* QUIZ */
+.quiz-box {
+  background: linear-gradient(135deg, rgba(245, 166, 35, 0.1), rgba(245, 166, 35, 0.03));
+  border: 1px solid rgba(245, 166, 35, 0.25);
+  border-radius: 16px;
+  padding: 40px;
+  text-align: center;
+}
+
+.quiz-box h3 {
+  font-size: 1.4em;
+  margin-bottom: 10px;
+  color: #f5a623;
+}
+
+.quiz-box p {
+  color: #aaa;
+  margin-bottom: 25px;
+}
+
+.quiz-optionen {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.quiz-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  color: white;
+  padding: 12px 25px;
+  border-radius: 10px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quiz-btn:hover {
+  border-color: #f5a623;
+  background: rgba(245, 166, 35, 0.1);
+}
+
+.quiz-btn.richtig {
+  background: rgba(39, 174, 96, 0.3);
+  border-color: #27ae60;
+  color: #27ae60;
+}
+
+.quiz-btn.falsch {
+  background: rgba(231, 76, 60, 0.3);
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+#quiz-feedback {
+  font-size: 1.1em;
+  min-height: 30px;
+  font-weight: bold;
+}
+
+/* FORMULAR */
+.form-box {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  padding: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.form-box > p {
+  color: #aaa;
+  margin-bottom: 25px;
+  font-size: 1.05em;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group.voll {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 0.9em;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input,
+select {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 12px 15px;
+  color: white;
+  font-size: 1em;
+  transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #f5a623;
+}
+
+select option {
+  background: #1a1a2e;
+}
+
+.submit-btn {
+  background: #f5a623;
+  color: #000;
+  border: none;
+  padding: 14px 40px;
+  border-radius: 30px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.submit-btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 20px rgba(245, 166, 35, 0.4);
+}
+
+#form-erfolg {
+  display: none;
+  margin-top: 20px;
+  background: rgba(39, 174, 96, 0.15);
+  border: 1px solid #27ae60;
+  border-radius: 10px;
+  padding: 20px;
+  color: #27ae60;
+  font-size: 1.1em;
+  text-align: center;
+  line-height: 1.8;
+}
+
+/* VEREIN */
+.verein-box {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  padding: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.verein-box > p {
+  color: #aaa;
+  margin-bottom: 25px;
+  font-size: 1.05em;
+}
+
+.plz-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#plz-input {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 13px 20px;
+  color: white;
+  font-size: 1.1em;
+  width: 180px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+#plz-input:focus {
+  outline: none;
+  border-color: #f5a623;
+}
+
+.plz-btn {
+  background: #f5a623;
+  color: #000;
+  border: none;
+  padding: 13px 28px;
+  border-radius: 10px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.plz-btn:hover {
+  transform: scale(1.04);
+}
+
+.verein-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+  text-align: left;
+}
+
+.verein-karte {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(245, 166, 35, 0.3);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.verein-name {
+  font-weight: bold;
+  color: #f5a623;
+  font-size: 1em;
+  margin-bottom: 8px;
+}
+
+.verein-info {
+  font-size: 0.88em;
+  color: #bbb;
+  margin-top: 4px;
+}
+
+.kontakt-btn {
+  display: inline-block;
+  margin-top: 10px;
+  background: #f5a623;
+  color: #000;
+  font-weight: bold;
+  font-size: 0.85em;
+  padding: 8px 16px;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.kontakt-btn:hover {
+  transform: scale(1.05);
+}
+
+.radius-row {
+  margin-top: 18px;
+  color: #ccc;
+  font-size: 1em;
+}
+
+.radius-row strong {
+  color: #f5a623;
+}
+
+#radius-slider {
+  display: block;
+  width: 300px;
+  margin: 10px auto 0;
+  accent-color: #f5a623;
+  cursor: pointer;
+}
+
+#plz-fehler {
+  display: none;
+  color: #e74c3c;
+  margin-top: 12px;
+  font-size: 0.95em;
+}
+
+/* TRENNLINIE */
+.divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  margin: 0;
+}
+
+/* LÄNDER-RANKING */
+.ranking-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ranking-zeile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+  padding: 12px 18px;
+}
+
+.ranking-platz {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #aaa;
+  min-width: 24px;
+  text-align: center;
+}
+
+.ranking-platz.gold   { color: #f5a623; }
+.ranking-platz.silber { color: #bbb; }
+.ranking-platz.bronze { color: #cd7f32; }
+
+.ranking-flagge {
+  font-size: 1.8em;
+}
+
+.ranking-land {
+  min-width: 110px;
+  font-size: 0.95em;
+  color: #f0f0f0;
+}
+
+.ranking-balken-wrap {
+  flex: 1;
+  background: rgba(255,255,255,0.07);
+  border-radius: 20px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.ranking-balken {
+  height: 100%;
+  background: linear-gradient(90deg, #f5a623, #e67e22);
+  border-radius: 20px;
+  transition: width 1s ease;
+}
+
+.ranking-zahl {
+  font-size: 0.85em;
+  color: #f5a623;
+  font-weight: bold;
+  min-width: 80px;
+  text-align: right;
+}
+
+/* KALENDER */
+#kalender {
+  padding: 70px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.kalender-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kalender-karte {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 18px 22px;
+  transition: background 0.2s;
+}
+
+.kalender-karte.aktuell {
+  border-color: rgba(245,166,35,0.5);
+  background: rgba(245,166,35,0.07);
+}
+
+.kalender-karte.vergangen {
+  opacity: 0.45;
+}
+
+.kalender-datum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 55px;
+  background: rgba(245,166,35,0.15);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.kalender-monat {
+  font-size: 0.75em;
+  color: #f5a623;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.kalender-tag {
+  font-size: 1.6em;
+  font-weight: bold;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.kalender-name {
+  font-size: 1.05em;
+  font-weight: bold;
+  color: #f0f0f0;
+  margin-bottom: 5px;
+}
+
+.kalender-detail {
+  font-size: 0.88em;
+  color: #888;
+}
+
+.kalender-status {
+  font-size: 0.8em;
+  color: #666;
+  margin-top: 5px;
+}
+
+.aktuell-label {
+  color: #f5a623 !important;
+  font-weight: bold;
+}
+
+.vergangen-label {
+  color: #27ae60 !important;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #444;
+  font-size: 0.9em;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  line-height: 2;
+}
+
+/* INFO BUTTON */
+.info-btn {
+  background: rgba(245,166,35,0.15);
+  border: 1px solid rgba(245,166,35,0.4);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 0.8em;
+  cursor: pointer;
+  vertical-align: middle;
+  margin-right: 4px;
+  transition: background 0.2s;
+  padding: 0;
+  line-height: 1;
+}
+
+.info-btn:hover {
+  background: rgba(245,166,35,0.35);
+}
+
+/* STECKBRIEF MODAL */
+.steckbrief-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.steckbrief-overlay.aktiv {
+  display: flex;
+}
+
+.steckbrief-modal {
+  background: #1a1a1a;
+  border: 1px solid rgba(245,166,35,0.3);
+  border-radius: 20px;
+  padding: 35px;
+  max-width: 480px;
+  width: 100%;
+  position: relative;
+  animation: modalEin 0.2s ease;
+}
+
+@keyframes modalEin {
+  from { transform: scale(0.9); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.steckbrief-close {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 1.3em;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.steckbrief-close:hover { color: #fff; }
+
+.steckbrief-emoji {
+  font-size: 3em;
+  margin-bottom: 10px;
+}
+
+.steckbrief-name {
+  font-size: 1.5em;
+  color: #f5a623;
+  margin-bottom: 12px;
+}
+
+.steckbrief-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.steckbrief-tag {
+  background: rgba(245,166,35,0.15);
+  border: 1px solid rgba(245,166,35,0.35);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.82em;
+  color: #f5a623;
+}
+
+.steckbrief-text {
+  color: #ccc;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  font-size: 0.95em;
+}
+
+.steckbrief-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.steckbrief-fact {
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 0.88em;
+  color: #ddd;
+}
+
+/* PACE-RECHNER */
+.pace-box {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 40px;
+}
+
+.pace-desc {
+  color: #aaa;
+  margin-bottom: 30px;
+  font-size: 1.05em;
+}
+
+.pace-inputs {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+  align-items: flex-end;
+}
+
+.pace-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pace-field label {
+  font-size: 0.85em;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pace-field select,
+.pace-field input[type="number"] {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 12px 15px;
+  color: white;
+  font-size: 1em;
+  min-width: 160px;
+}
+
+.pace-field select:focus,
+.pace-field input:focus {
+  outline: none;
+  border-color: #f5a623;
+}
+
+.pace-field select option { background: #1a1a1a; }
+
+.zeit-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.zeit-row input {
+  width: 70px;
+  text-align: center;
+  padding: 12px 8px;
+  min-width: unset;
+}
+
+.zeit-sep {
+  color: #f5a623;
+  font-size: 1.3em;
+  font-weight: bold;
+}
+
+.pace-btn {
+  background: #f5a623;
+  color: #000;
+  border: none;
+  padding: 14px 36px;
+  border-radius: 30px;
+  font-size: 1.05em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pace-btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 20px rgba(245,166,35,0.4);
+}
+
+.pace-ergebnis {
+  margin-top: 35px;
+}
+
+.pace-karten {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.pace-karte {
+  flex: 1;
+  min-width: 130px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.pace-karte.highlight {
+  border-color: rgba(245,166,35,0.4);
+  background: rgba(245,166,35,0.08);
+}
+
+.pace-karte-label {
+  font-size: 0.8em;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.pace-karte-wert {
+  font-size: 2em;
+  font-weight: bold;
+  color: #f5a623;
+  line-height: 1.1;
+}
+
+.pace-karte-unit {
+  font-size: 0.8em;
+  color: #666;
+  margin-top: 5px;
+}
+
+.pace-vergleich {
+  background: rgba(245,166,35,0.07);
+  border-left: 4px solid #f5a623;
+  border-radius: 0 10px 10px 0;
+  padding: 15px 20px;
+  color: #ccc;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.pace-bar-wrap { margin-top: 10px; }
+
+.pace-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82em;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.pace-bar-track {
+  background: rgba(255,255,255,0.06);
+  border-radius: 20px;
+  height: 28px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.pace-bar-wr {
+  height: 100%;
+  background: linear-gradient(90deg, #f5a623, #e67e22);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  font-size: 0.82em;
+  font-weight: bold;
+  color: #000;
+  transition: width 1s ease;
+}
+
+.pace-bar-ich {
+  height: 100%;
+  background: linear-gradient(90deg, #3498db, #2980b9);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  font-size: 0.82em;
+  font-weight: bold;
+  color: #fff;
+  transition: width 1s ease;
+  min-width: 40px;
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  color: #f5a623;
+  font-size: 1.8em;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+/* TABLE WRAP */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 12px;
+}
+
+/* MOBIL */
+@media (max-width: 650px) {
+  /* Navigation */
+  nav {
+    position: relative;
+    padding: 14px 18px;
+    flex-wrap: wrap;
+  }
+  .hamburger {
+    display: block;
+  }
+  nav ul.nav-menu {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    gap: 0;
+    margin-top: 10px;
+    border-top: 1px solid rgba(245,166,35,0.3);
+    padding-top: 8px;
+  }
+  nav ul.nav-menu.offen {
+    display: flex;
+  }
+  nav ul.nav-menu li a {
+    display: block;
+    padding: 11px 4px;
+    font-size: 1.05em;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  /* Hero */
+  .hero { max-height: none; }
+  .hero-img { max-height: 280px; }
+  .hero-overlay { padding: 20px 14px; }
+  .hero-funfact-icon { font-size: 1.8em; }
+  .hero-funfact-text { font-size: 1em; }
+  .hero-disziplinen { display: none; }
+
+  /* Sections */
+  section { padding: 40px 14px; }
+  #kalender { padding: 40px 14px; }
+  .section-title { font-size: 1.35em; }
+
+  /* Tables */
+  table { font-size: 0.83em; min-width: 460px; }
+  th, td { padding: 10px 10px; }
+
+  /* Ranking */
+  .ranking-zeile { padding: 10px 10px; gap: 8px; }
+  .ranking-land { min-width: 72px; font-size: 0.85em; }
+  .ranking-zahl { min-width: 58px; font-size: 0.78em; }
+  .ranking-flagge { font-size: 1.4em; }
+
+  /* Regeln */
+  .regeln-grid { grid-template-columns: 1fr; }
+
+  /* Quiz */
+  .quiz-box { padding: 22px 14px; }
+  .quiz-box h3 { font-size: 1.1em; }
+  .quiz-btn { padding: 10px 14px; font-size: 0.92em; }
+
+  /* Verein */
+  .verein-box { padding: 22px 14px; }
+  #radius-slider { width: 100%; max-width: 100%; }
+  .plz-row { flex-direction: column; align-items: center; }
+  #plz-input { width: 100%; max-width: 280px; }
+  .plz-btn { width: 100%; max-width: 280px; }
+  .verein-liste { grid-template-columns: 1fr; }
+
+  /* Pace */
+  .pace-box { padding: 22px 14px; }
+  .pace-inputs { flex-direction: column; gap: 15px; }
+  .pace-field select, .pace-field input[type="number"] { min-width: unset; width: 100%; }
+  .pace-karten { flex-direction: column; }
+  .pace-karte { min-width: unset; }
+
+  /* Kalender */
+  .kalender-karte { padding: 12px 12px; gap: 12px; }
+  .kalender-name { font-size: 0.95em; }
+  .kalender-detail { font-size: 0.8em; }
+
+  /* Form */
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.voll { grid-column: 1; }
+  .form-box { padding: 22px 14px; }
+}
